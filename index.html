@@ -1,1296 +1,2832 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="en" class="dark" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAO HIẾU TRUNG — ! x2HieuTrung | Official Web</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts with full Vietnamese Diacritics Support (Be Vietnam Pro & JetBrains Mono) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Be Vietnam Pro"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        horizon: {
-                            purple: '#6b5cff',
-                            purpleLight: '#9d94ff',
-                            card: 'rgba(26, 20, 43, 0.72)',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>x2HieuTrung — Scripts, Automation &amp; Key Systems</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23080B14'/%3E%3Cpath d='M9.5 9.5V22.5M9.5 16H16.5M16.5 9.5V22.5M14.5 9.5H23.5M19 9.5V22.5' stroke='%23818CF8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23.5' cy='21.5' r='1.8' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       Full Dark Mode Tokens (#05060B / #0A0C14) + Light Scheme Mapping
+       ===================================================================== */
+    :root {
+      color-scheme: dark;
+      --ux-page: #05060B;
+      --ux-surface: rgba(10, 12, 20, 0.84);
+      --ux-surface-2: rgba(16, 19, 32, 0.88);
+      --ux-surface-3: #171C2E;
+      --ux-ink: #F4F6FF;
+      --ux-ink-2: rgba(244, 246, 255, 0.74);
+      --ux-ink-3: rgba(244, 246, 255, 0.46);
+      --ux-line: rgba(255, 255, 255, 0.08);
+      --ux-line-2: rgba(255, 255, 255, 0.16);
+      --ux-accent: #818CF8;
+      --ux-accent-2: #2DD4BF;
+      --ux-accent-soft: rgba(129, 140, 248, 0.16);
+      --ux-accent-ink: #05060B;
+      --ux-mint: #34D399;
+      --ux-warn: #FBBF24;
+      --ux-danger: #F87171;
+      --ux-glass: rgba(8, 10, 18, 0.76);
+      --ux-glass-line: rgba(255, 255, 255, 0.12);
+      --ux-shadow: rgba(0, 0, 0, 0.6);
+      --ux-shadow-strong: rgba(0, 0, 0, 0.85);
+      --ux-grad: linear-gradient(120deg, #818CF8, #38BDF8 55%, #2DD4BF);
+      --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
 
-    <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-        }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --ux-page: #F4F2EE;
+      --ux-surface: rgba(255, 255, 255, 0.88);
+      --ux-surface-2: rgba(245, 243, 239, 0.92);
+      --ux-surface-3: #EAE7E1;
+      --ux-ink: #16151B;
+      --ux-ink-2: #57535F;
+      --ux-ink-3: #8E8A97;
+      --ux-line: rgba(22, 21, 27, 0.09);
+      --ux-line-2: rgba(22, 21, 27, 0.17);
+      --ux-accent: #6A57F2;
+      --ux-accent-2: #2F8FE0;
+      --ux-accent-soft: rgba(106, 87, 242, 0.12);
+      --ux-accent-ink: #FFFFFF;
+      --ux-mint: #119C72;
+      --ux-warn: #D6731E;
+      --ux-danger: #D93A55;
+      --ux-glass: rgba(255, 255, 255, 0.78);
+      --ux-glass-line: rgba(255, 255, 255, 0.85);
+      --ux-shadow: rgba(40, 30, 80, 0.14);
+      --ux-shadow-strong: rgba(40, 30, 80, 0.3);
+      --ux-grad: linear-gradient(120deg, #7B61FF, #3D8BFF 55%, #1FB89A);
+    }
 
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-color: #090a18;
-            color: #ffffff;
-            font-family: 'Be Vietnam Pro', sans-serif;
-        }
+    .ux, .ux *, .ux *::before, .ux *::after {
+      box-sizing: border-box;
+    }
 
-        /* Crisp Pixel Art Rendering for Canvas */
-        #pixelCanvas {
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-        }
+    html {
+      scroll-behavior: smooth;
+      background: #05060B;
+    }
 
-        /* Vietnamese Diacritics Safe Gradient Name */
-        .name-gradient {
-            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 26%, #c4b5fd 55%, #f472b6 80%, #fde68a 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            padding-top: 0.24em;
-            padding-bottom: 0.14em;
-            line-height: 1.35;
-            display: inline-block;
-        }
+    body {
+      margin: 0;
+      background: var(--ux-page);
+      color: var(--ux-ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+    }
 
-        /* Poetic Couplet Typography */
-        .poetic-text {
-            background: linear-gradient(95deg, #ffffff 0%, #e9d5ff 45%, #fbcfe8 80%, #fde68a 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            line-height: 1.85;
-            padding-top: 0.15em;
-            padding-bottom: 0.15em;
-        }
+    code, pre, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-        /* Glassmorphic Benchmark / Real-Time FPS Card */
-        .benchmark-card {
-            background: linear-gradient(155deg, rgba(20, 15, 42, 0.84) 0%, rgba(36, 19, 56, 0.78) 60%, rgba(58, 22, 62, 0.72) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(192, 132, 252, 0.3);
-            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8),
-                        0 0 45px 0 rgba(139, 92, 246, 0.2);
-        }
+    .ux {
+      color: var(--ux-ink);
+      -webkit-tap-highlight-color: transparent;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
 
-        /* Poetic Glass Frame */
-        .poetic-card {
-            background: linear-gradient(135deg, rgba(22, 16, 46, 0.68) 0%, rgba(46, 21, 64, 0.56) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(244, 114, 182, 0.28);
-            box-shadow: 0 18px 45px -10px rgba(0, 0, 0, 0.65),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-        }
+    :where(.ux) :is(button, input, textarea, select) {
+      font: inherit;
+      color: inherit;
+    }
 
-        /* Luxury Shop Cards with Animated Glow Border */
-        .shop-luxury-card {
-            position: relative;
-            background: linear-gradient(145deg, rgba(20, 15, 42, 0.88) 0%, rgba(35, 19, 58, 0.84) 55%, rgba(52, 21, 60, 0.8) 100%);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.82),
-                        0 0 35px rgba(139, 92, 246, 0.16);
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    :where(.ux) button, :where(.ux) a {
+      cursor: pointer;
+    }
 
-        .shop-luxury-card:hover {
-            transform: translateY(-6px) scale(1.005);
-            border-color: rgba(244, 114, 182, 0.6);
-            box-shadow: 0 32px 68px -12px rgba(0, 0, 0, 0.9),
-                        0 0 50px rgba(236, 72, 153, 0.3);
-        }
+    .ux :focus-visible {
+      outline: 2px solid var(--ux-accent);
+      outline-offset: 3px;
+    }
 
-        /* Custom Range Slider for GPU Particle Load Test */
-        .fps-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.14);
-            border-radius: 999px;
-            outline: none;
-            cursor: pointer;
-        }
+    .ux [hidden] {
+      display: none !important;
+    }
 
-        .fps-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #a78bfa, #f472b6);
-            border: 2px solid #ffffff;
-            box-shadow: 0 0 12px rgba(244, 114, 182, 0.9);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .ux, .ux *, .ux *::before, .ux *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
-        .fps-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-        }
+    /* =====================================================================
+       Element #341: Full-Viewport Constellation Mesh Background (.u341)
+       ===================================================================== */
+    /* Lucian UX/UI Prompt #341 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#341 */
+    .u341 {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(120% 90% at 20% 0%, #161C3D, #05060B 62%);
+    }
 
-        /* Primary CTA Button Glow */
-        .btn-primary-horizon {
-            background: linear-gradient(135deg, #6355ff 0%, #8b5cf6 50%, #ec4899 100%);
-            box-shadow: 0 4px 22px -2px rgba(139, 92, 246, 0.55), inset 0 1px 0 rgba(255,255,255,0.28);
-            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    .u341-cv {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
 
-        .btn-primary-horizon:hover {
-            transform: translateY(-1.5px);
-            box-shadow: 0 10px 30px -2px rgba(236, 72, 153, 0.7), inset 0 1px 0 rgba(255,255,255,0.38);
-        }
+    .u341-ct {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 45;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(16, 19, 32, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #C5D0FF;
+      font: 700 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      pointer-events: none;
+      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.7);
+    }
 
-        .btn-secondary-horizon {
-            background: rgba(45, 38, 70, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(10px);
-            transition: all 0.2s ease;
-        }
+    /* Page foreground layer letting pointer events pass through empty space to .u341 */
+    .page-layer {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
 
-        .btn-secondary-horizon:hover {
-            background: rgba(66, 55, 102, 0.88);
-            border-color: rgba(244, 114, 182, 0.5);
-            transform: translateY(-1px);
-        }
+    .page-layer a,
+    .page-layer button,
+    .page-layer input,
+    .page-layer .info-card,
+    .page-layer .reviews-card-wrap,
+    .page-layer .u423-seg,
+    .page-layer .u423-card,
+    .page-layer .site-nav,
+    .page-layer footer {
+      pointer-events: auto;
+    }
 
-        /* Active Nav Tab */
-        .nav-tab-active {
-            color: #ffffff !important;
-            background: linear-gradient(135deg, rgba(107, 92, 255, 0.36), rgba(236, 72, 153, 0.28));
-            border-color: rgba(192, 132, 252, 0.6) !important;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
-        }
+    /* =====================================================================
+       Top Navigation Bar
+       ===================================================================== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--ux-glass);
+      border-bottom: 1px solid var(--ux-line);
+    }
 
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-4px); }
-        }
+    .site-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-        .animate-float {
-            animation: floatSlow 4.2s ease-in-out infinite;
-        }
-    </style>
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ux-ink);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #080B14;
+      border: 1px solid rgba(129, 140, 248, 0.38);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px -6px rgba(129, 140, 248, 0.65), inset 0 0 12px rgba(45, 212, 191, 0.14);
+      transition: transform 0.25s var(--ux-spring), border-color 0.2s var(--ux-ease), box-shadow 0.2s var(--ux-ease);
+    }
+
+    .brand-link:hover .brand-mark {
+      transform: translateY(-1px) scale(1.04);
+      border-color: #2DD4BF;
+      box-shadow: 0 8px 22px -5px rgba(45, 212, 191, 0.55);
+    }
+
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .brand-domain {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ux-ink-3);
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--ux-surface-2);
+      border: 1px solid var(--ux-line);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ux-ink-2);
+      padding: 7px 11px;
+      border-radius: 9px;
+      transition: color 0.2s var(--ux-ease), background 0.2s var(--ux-ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      color: var(--ux-ink);
+      background: var(--ux-surface-2);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ux-line-2);
+      background: var(--ux-surface-2);
+      color: var(--ux-ink);
+      font-size: 12.5px;
+      font-weight: 650;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s var(--ux-ease), border-color 0.2s var(--ux-ease);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ux-accent);
+      background: var(--ux-surface-3);
+    }
+
+    .btn-primary {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 0;
+      background: #FFFFFF;
+      color: #05060B;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s var(--ux-ease), transform 0.25s var(--ux-spring);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .brand-domain {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       Element #388: Word-by-word focus motion (.u388)
+       ===================================================================== */
+    /* Lucian UX/UI Prompt #388 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#388 */
+    .u388-w {
+      display: inline-block;
+      filter: blur(10px);
+      opacity: 0;
+      transform: translateY(-10px) scale(1.12);
+      transition: filter 0.7s var(--ux-ease), opacity 0.6s var(--ux-ease), transform 0.9s var(--ux-spring);
+      transition-delay: calc(var(--i, 0) * 55ms);
+    }
+
+    .u388-line.in .u388-w {
+      filter: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .u388-grad-w {
+      background: linear-gradient(180deg, #FFFFFF 0%, #C7D2FE 65%, #818CF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .u388-w {
+        filter: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =====================================================================
+       Hero Foreground (Sitting cleanly over the #341 Constellation Mesh)
+       ===================================================================== */
+    .hero-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--ux-line);
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 80px;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 750;
+      color: #A5B4FC;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 10px #34D399;
+    }
+
+    .hero-inner h1 {
+      margin: 18px 0 0;
+      font-size: clamp(36px, 6.2vw, 62px);
+      line-height: 1.07;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+
+    .hero-inner p {
+      margin: 16px auto 0;
+      max-width: 580px;
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.65;
+      font-weight: 500;
+      color: #B4BDD9;
+    }
+
+    .hero-bt {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .hero-btn-main {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 0;
+      background: #FFFFFF;
+      color: #05060B;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.25s var(--ux-spring), background 0.2s var(--ux-ease);
+    }
+
+    .hero-btn-main:hover {
+      background: #EEF2FF;
+      transform: translateY(-1px);
+    }
+
+    .hero-btn-sec {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(16, 19, 32, 0.72);
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      color: #F2F4FF;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s var(--ux-ease), transform 0.25s var(--ux-spring);
+    }
+
+    .hero-btn-sec:hover {
+      background: rgba(255, 255, 255, 0.13);
+      transform: translateY(-1px);
+    }
+
+    .hero-stats {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 850;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #9AA5C7;
+    }
+
+    /* =====================================================================
+       Page Sections & Layout
+       ===================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ux-accent);
+    }
+
+    .section-title {
+      margin: 6px 0 0;
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      margin: 8px 0 0;
+      max-width: 620px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ux-ink-2);
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--ux-line);
+      margin: 0;
+    }
+
+    /* About / Stack Cards */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      background: var(--ux-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--ux-line-2);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 28px -22px var(--ux-shadow-strong);
+    }
+
+    .info-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .info-badge {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--ux-accent-soft);
+      color: var(--ux-accent);
+    }
+
+    .info-card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .info-card p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ux-ink-2);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .tech-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--ux-surface-2);
+      border: 1px solid var(--ux-line);
+      color: var(--ux-ink-2);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--ux-line-2);
+      background: var(--ux-surface-2);
+      color: var(--ux-ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s var(--ux-ease), border-color 0.2s var(--ux-ease);
+    }
+
+    .btn-sm:hover {
+      border-color: var(--ux-accent);
+      background: var(--ux-surface-3);
+    }
+
+    .btn-sm-primary {
+      border: 0;
+      background: var(--ux-accent);
+      color: #05060B;
+      font-weight: 800;
+    }
+
+    .btn-sm-primary:hover {
+      opacity: 0.92;
+      background: var(--ux-accent);
+    }
+
+    /* =====================================================================
+       Element #446: Rating Summary (Social Proof)
+       ===================================================================== */
+    .reviews-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reviews-card-wrap {
+      background: var(--ux-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--ux-line-2);
+      border-radius: 22px;
+      padding: 20px 26px;
+      box-shadow: 0 20px 44px -24px var(--ux-shadow-strong);
+      max-width: 100%;
+    }
+
+    /* Lucian UX/UI Prompt #446 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#446 */
+    .u446 {
+      position: relative;
+      width: 340px;
+      max-width: 100%;
+      height: 240px;
+      display: grid;
+      place-items: center;
+      --am: #FFBE3D;
+    }
+
+    .u446-w {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .u446-avg {
+      flex: none;
+      width: 104px;
+    }
+
+    .u446-n {
+      display: block;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ux-ink);
+    }
+
+    .u446-st {
+      position: relative;
+      display: block;
+      width: 101px;
+      height: 18px;
+      margin-top: 10px;
+    }
+
+    .u446-st svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 101px;
+      height: 18px;
+    }
+
+    .u446-st .bs path {
+      fill: var(--ux-surface-3);
+    }
+
+    .u446-st .fl {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s;
+    }
+
+    .u446-st .fl path {
+      fill: var(--am);
+    }
+
+    .u446.is-in .u446-st .fl {
+      clip-path: inset(0 var(--cut) 0 0);
+    }
+
+    .u446-dt {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ux-ink-3);
+    }
+
+    .u446-ls {
+      flex: 1;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .u446-row {
+      display: grid;
+      grid-template-columns: 22px 1fr 44px;
+      align-items: center;
+      gap: 8px;
+      height: 24px;
+      padding: 0 4px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ux-ink-2);
+      outline: none;
+      transition: opacity 0.25s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .u446-row > span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-weight: 600;
+    }
+
+    .u446-row > span:first-child svg {
+      width: 9px;
+      height: 9px;
+      fill: var(--ux-ink-3);
+      transition: fill 0.2s;
+    }
+
+    .u446-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--ux-surface-3);
+      overflow: hidden;
+    }
+
+    .u446-bar i {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--am);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.9s var(--ux-spring);
+      transition-delay: calc(0.25s + var(--k) * 90ms);
+    }
+
+    .u446.is-in .u446-bar i {
+      transform: scaleX(var(--p));
+    }
+
+    .u446-v {
+      position: relative;
+      display: grid;
+      justify-items: end;
+      height: 16px;
+      overflow: hidden;
+    }
+
+    .u446-v b,
+    .u446-v em {
+      grid-area: 1 / 1;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 16px;
+      transition: opacity 0.2s, transform 0.35s var(--ux-spring);
+    }
+
+    .u446-v em {
+      opacity: 0;
+      transform: translateY(12px);
+      font-weight: 650;
+      color: var(--ux-ink);
+    }
+
+    .u446-ls.is-hov .u446-row {
+      opacity: 0.38;
+    }
+
+    .u446-ls.is-hov .u446-row.is-on {
+      opacity: 1;
+      background: var(--ux-surface-2);
+    }
+
+    .u446-row.is-on > span:first-child svg {
+      fill: var(--am);
+    }
+
+    .u446-row.is-on .u446-v b {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    .u446-row.is-on .u446-v em {
+      opacity: 1;
+      transform: none;
+    }
+
+    .u446-row:focus-visible {
+      box-shadow: 0 0 0 2px var(--ux-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .u446-st .fl,
+      .u446-bar i,
+      .u446-v b,
+      .u446-v em,
+      .u446-row {
+        transition: none !important;
+      }
+    }
+
+    /* =====================================================================
+       Element #423: Plan Switch (Monthly / Lifetime Rollback VBL - $5)
+       ===================================================================== */
+    .pricing-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 8px;
+    }
+
+    /* Lucian UX/UI Prompt #423 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#423 */
+    .u423 {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--ux-ink);
+    }
+
+    .u423-seg {
+      position: relative;
+      display: flex;
+      padding: 3px;
+      border-radius: 99px;
+      background: var(--ux-surface-2);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 0 1px var(--ux-line);
+    }
+
+    .u423-th {
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      bottom: 3px;
+      width: calc(50% - 3px);
+      border-radius: 99px;
+      background: var(--ux-surface-3);
+      box-shadow: 0 0 0 1px var(--ux-line-2), 0 1px 2px var(--ux-shadow), 0 4px 10px -4px var(--ux-shadow);
+      transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    .u423.is-y .u423-th {
+      transform: translateX(100%);
+    }
+
+    .u423-opt {
+      position: relative;
+      z-index: 1;
+      width: 96px;
+      height: 30px;
+      border: 0;
+      border-radius: 99px;
+      background: none;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ux-ink-3);
+      transition: color 0.25s var(--ux-ease);
+    }
+
+    .u423-opt[aria-checked="true"] {
+      color: var(--ux-ink);
+    }
+
+    .u423-opt:hover {
+      color: var(--ux-ink-2);
+    }
+
+    .u423-opt[aria-checked="true"]:hover {
+      color: var(--ux-ink);
+    }
+
+    .u423-opt:focus-visible {
+      outline: 2px solid var(--ux-accent);
+      outline-offset: 2px;
+    }
+
+    .u423-card {
+      width: 100%;
+      max-width: 320px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--ux-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 0 1px var(--ux-line-2), 0 1px 2px var(--ux-shadow), 0 16px 32px -20px var(--ux-shadow-strong);
+      transition: transform 0.5s var(--ux-spring), box-shadow 0.4s var(--ux-ease);
+    }
+
+    .u423-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.4), 0 2px 4px var(--ux-shadow), 0 26px 44px -22px var(--ux-shadow-strong);
+    }
+
+    .u423-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
+    }
+
+    .u423-hd b {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .u423-bd {
+      display: flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--ux-mint) 15%, transparent);
+      color: var(--ux-mint);
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.4) translateY(4px);
+      transition: opacity 0.15s, transform 0.25s var(--ux-ease);
+    }
+
+    .u423.is-y .u423-bd {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.2s 0.12s, transform 0.55s cubic-bezier(0.3, 1.8, 0.5, 1) 0.12s;
+    }
+
+    .u423-pr {
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .u423-num {
+      display: flex;
+      font-size: 32px;
+      line-height: 38px;
+      height: 38px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+    }
+
+    .u423-num i {
+      font-style: normal;
+    }
+
+    .u423-col {
+      display: block;
+      height: 38px;
+      overflow: hidden;
+    }
+
+    .u423-col span {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(calc(var(--d, 0) * -38px));
+      transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.45, 1);
+      transition-delay: calc(var(--k, 0) * 45ms);
+    }
+
+    .u423-col span b {
+      display: block;
+      height: 38px;
+      padding: 0 0.5px;
+      font-weight: inherit;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .u423-per {
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ux-ink-3);
+    }
+
+    .u423-sub {
+      position: relative;
+      height: 16px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--ux-ink-3);
+    }
+
+    .u423-sub span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      transition: opacity 0.3s var(--ux-ease), transform 0.45s var(--ux-ease), filter 0.3s;
+    }
+
+    .u423-sub span:last-child,
+    .u423.is-y .u423-sub span:first-child {
+      opacity: 0;
+      transform: translateY(6px);
+      filter: blur(2px);
+    }
+
+    .u423.is-y .u423-sub span:first-child {
+      transform: translateY(-6px);
+    }
+
+    .u423.is-y .u423-sub span:last-child {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .u423-ls {
+      margin: 14px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--ux-line);
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+
+    .u423-ls li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--ux-ink-2);
+    }
+
+    .u423-ls svg {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      fill: none;
+      stroke: var(--ux-accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .u423-go {
+      width: 100%;
+      height: 36px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: #05060B;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: transform 0.35s var(--ux-spring), opacity 0.15s;
+    }
+
+    .u423-go:hover {
+      opacity: 0.9;
+    }
+
+    .u423-go:active {
+      transform: scale(0.96);
+    }
+
+    .u423-go:focus-visible {
+      outline: 2px solid var(--ux-accent);
+      outline-offset: 2px;
+    }
+
+    .u423-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .u423-th, .u423-bd, .u423-col span, .u423-sub span, .u423-card, .u423-go {
+        transition: none !important;
+      }
+    }
+
+    /* =====================================================================
+       Modals & Footer & Toast
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 3, 7, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #0A0C14;
+      border: 1px solid var(--ux-line-2);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 28px 64px -20px var(--ux-shadow-strong);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 850;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--ux-line);
+      background: var(--ux-surface-2);
+      color: var(--ux-ink);
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--ux-line);
+      background: var(--ux-surface);
+      backdrop-filter: blur(12px);
+      padding: 28px 20px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ux-ink-2);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--ux-ink-2);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--ux-ink);
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      padding: 10px 15px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: #05060B;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 14px 30px -10px var(--ux-shadow-strong);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s var(--ux-ease), transform 0.3s var(--ux-spring);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       Element #450: Back to top + support buttons (with Gemini AI support)
+       ===================================================================== */
+    /* Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450 */
+    .u450 {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      width: 320px;
+      height: 360px;
+      pointer-events: none;
+    }
+
+    .u450-top,
+    .u450-fab {
+      pointer-events: auto;
+    }
+
+    .u450-top {
+      position: absolute;
+      right: 6px;
+      bottom: 68px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ux-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ux-ink);
+      box-shadow: 0 0 0 1px var(--ux-line-2), 0 10px 22px -12px var(--ux-shadow-strong);
+      overflow: hidden;
+      transition: transform 0.5s var(--ux-spring), opacity 0.25s, visibility 0s;
+    }
+
+    .u450-top:hover {
+      transform: translateY(-2px);
+    }
+
+    .u450-top:active {
+      transform: scale(0.92);
+    }
+
+    .u450-top > * {
+      grid-area: 1 / 1;
+    }
+
+    .u450-top svg.rg {
+      position: absolute;
+      inset: 0;
+      width: 44px;
+      height: 44px;
+      transform: rotate(-90deg);
+    }
+
+    .u450-top .rg circle {
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .u450-top .rg .tr {
+      stroke: var(--ux-line-2);
+    }
+
+    .u450-top .rg .pr {
+      stroke: var(--ux-accent);
+      stroke-linecap: round;
+      stroke-dasharray: 122.5;
+      stroke-dashoffset: calc(122.5 * (1 - var(--p, 0)));
+      transition: stroke-dashoffset var(--pd, 0.2s) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .u450-top svg.ar {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .u450-top.is-fly svg.ar {
+      animation: u450-fly 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+    }
+
+    @keyframes u450-fly {
+      45% { transform: translateY(-30px); opacity: 0; }
+      46% { transform: translateY(26px); opacity: 0; }
+    }
+
+    .u450-top.is-hide,
+    .u450.is-open .u450-top {
+      transform: translateY(10px) scale(0.6);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.35s var(--ux-ease), opacity 0.25s, visibility 0s 0.35s;
+    }
+
+    .u450-fab {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      background: var(--ux-accent);
+      box-shadow: 0 14px 28px -14px var(--ux-accent), 0 0 0 0 var(--ux-line);
+      overflow: hidden;
+      transition: width 0.6s var(--ux-spring), height 0.6s var(--ux-spring), border-radius 0.45s var(--ux-ease), background 0.18s, box-shadow 0.35s;
+    }
+
+    .u450.is-open .u450-fab {
+      width: 310px;
+      height: 340px;
+      border-radius: 20px;
+      background: rgba(10, 12, 20, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 26px 50px -22px var(--ux-shadow-strong), 0 0 0 1px var(--ux-line-2);
+    }
+
+    :root[data-theme="light"] .u450.is-open .u450-fab {
+      background: #FFFFFF;
+    }
+
+    .u450-open {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 28px;
+      background: none;
+      color: var(--ux-accent-ink);
+      transition: opacity 0.2s, transform 0.45s var(--ux-spring), visibility 0s;
+    }
+
+    .u450-open:hover svg {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .u450-open:active {
+      transform: scale(0.9);
+    }
+
+    .u450-open svg {
+      width: 26px;
+      height: 26px;
+      transition: transform 0.4s var(--ux-spring);
+    }
+
+    .u450-open svg path {
+      fill: currentColor;
+    }
+
+    .u450-open svg circle {
+      fill: var(--ux-accent);
+    }
+
+    .u450.is-open .u450-open {
+      opacity: 0;
+      transform: scale(0.4) rotate(-30deg);
+      visibility: hidden;
+      transition: opacity 0.15s, transform 0.3s var(--ux-ease), visibility 0s 0.3s;
+    }
+
+    .u450 button:focus-visible {
+      outline: 2px solid var(--ux-accent);
+      outline-offset: 2px;
+    }
+
+    .u450 .u450-in:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 1.5px var(--ux-accent);
+    }
+
+    .u450-p {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 310px;
+      height: 340px;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s, visibility 0s 0.15s;
+    }
+
+    .u450.is-open .u450-p {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s 0.12s, visibility 0s;
+    }
+
+    .u450-p > * {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.4s var(--ux-spring);
+    }
+
+    .u450.is-open .u450-p > * {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(0.16s + var(--i) * 50ms);
+    }
+
+    .u450-hd {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .u450-av {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border-radius: 50%;
+      background: #2A2E5C;
+      display: grid;
+      place-items: center;
+    }
+
+    :root[data-theme="light"] .u450-av {
+      background: #E0E7FF;
+    }
+
+    .u450-av svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: var(--ux-accent);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .u450-av::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ux-mint);
+      box-shadow: 0 0 0 2px #0A0C14;
+    }
+
+    .u450-hd div {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .u450-hd b {
+      font-size: 13.5px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .u450-hd span {
+      font-size: 11px;
+      color: var(--ux-ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .u450-x {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: var(--ux-ink-3);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .u450-x:hover {
+      background: var(--ux-surface-2);
+      color: var(--ux-ink);
+    }
+
+    .u450-x svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .u450-msgs {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .u450-bb {
+      max-width: 88%;
+      margin: 0;
+      padding: 8px 11px;
+      border-radius: 4px 14px 14px 14px;
+      background: var(--ux-surface-2);
+      border: 1px solid var(--ux-line);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ux-ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .u450-bb.is-me {
+      align-self: flex-end;
+      border: 0;
+      border-radius: 14px 4px 14px 14px;
+      background: var(--ux-accent);
+      color: var(--ux-accent-ink);
+      font-weight: 600;
+      animation: u450-pop 0.4s var(--ux-spring);
+    }
+
+    @keyframes u450-pop {
+      from { opacity: 0; transform: translateY(8px) scale(0.9); }
+    }
+
+    .u450-f {
+      display: flex;
+      gap: 7px;
+      margin: 0;
+    }
+
+    .u450-in {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--ux-surface-2);
+      font-size: 12.5px;
+      color: var(--ux-ink);
+      outline: none;
+      box-shadow: inset 0 0 0 1px var(--ux-line-2);
+    }
+
+    .u450-in::placeholder {
+      color: var(--ux-ink-3);
+    }
+
+    .u450-sd {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 11px;
+      background: var(--ux-accent);
+      color: var(--ux-accent-ink);
+      transition: transform 0.35s var(--ux-spring), opacity 0.2s;
+    }
+
+    .u450-sd:active {
+      transform: scale(0.9);
+    }
+
+    .u450-sd:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .u450-sd svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .toast {
+      bottom: 84px !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .u450-top,
+      .u450-top .rg .pr,
+      .u450-fab,
+      .u450-open,
+      .u450-open svg,
+      .u450-p,
+      .u450-p > *,
+      .u450-sd {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="relative min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+<body class="ux">
+  <!-- Element #341: Full-Viewport Cursor-Linked Constellation Mesh Background -->
+  <!-- Lucian UX/UI Prompt #341 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#341 -->
+  <div class="ux u341" id="constellationBg341">
+    <canvas class="u341-cv" role="img" aria-label="Constellation mesh, press to burst dots"></canvas>
+    <span class="u341-ct" aria-hidden="true">0 links</span>
+  </div>
 
-    <!-- ================= ANIMATED PIXEL-ART SUNSET & WATER REFLECTION CANVAS ================= -->
-    <canvas id="pixelCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="page-layer">
+    <!-- Top Navigation -->
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a href="#top" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="htLogoGrad" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#818CF8"/>
+                  <stop offset="55%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#2DD4BF"/>
+                </linearGradient>
+              </defs>
+              <path d="M16 2.5L27.5 9.15V22.85L16 29.5L4.5 22.85V9.15L16 2.5Z" stroke="url(#htLogoGrad)" stroke-width="1.6" stroke-opacity="0.45"/>
+              <path d="M9.5 9.5V22.5M9.5 16H16.5M16.5 9.5V22.5M14.5 9.5H23.5M19 9.5V22.5" stroke="url(#htLogoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="23.5" cy="21.5" r="1.7" fill="#2DD4BF"/>
+            </svg>
+          </span>
+          <span>Website</span>
+          <span class="brand-domain">hieutrung.site</span>
+        </a>
 
-    <!-- ================= COPY TOAST NOTIFICATION ================= -->
-    <div id="toastNotification" class="fixed top-20 right-6 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none flex items-center space-x-2.5 px-4 py-2.5 rounded-xl bg-[#1c1436]/95 border border-pink-400/50 backdrop-blur-md shadow-2xl text-xs font-semibold text-white">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span id="toastMessage">Đã sao chép Discord: ! x2HieuTrung</span>
-    </div>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#pricing">Pricing</a>
+          <a href="https://discord.gg/WMMax2C3z" target="_blank" rel="noopener noreferrer">Discord</a>
+        </nav>
 
-    <!-- ================= TOP NAVIGATION BAR ================= -->
-    <header class="relative z-30 w-full max-w-[1180px] mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4">
-        <!-- Left Brand Logo + Navigation Tabs -->
-        <div class="flex items-center space-x-4 sm:space-x-7">
-            <!-- Custom Geometric Star/Moon Emblem + CAO HIẾU TRUNG -->
-            <button onclick="switchMainTab('home')" class="flex items-center space-x-2.5 group focus:outline-none text-left">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/35 via-purple-500/30 to-pink-500/35 border border-indigo-400/45 flex items-center justify-center relative group-hover:border-pink-400/80 transition-all shadow-lg shadow-indigo-500/15">
-                    <svg class="w-4 h-4 text-pink-200 group-hover:rotate-45 transition-transform duration-300" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
-                    </svg>
-                </div>
-                <span class="font-extrabold text-[15px] sm:text-[17px] tracking-wide text-white group-hover:text-pink-200 transition-colors">
-                    CAO HIẾU TRUNG
-                </span>
-            </button>
-
-            <!-- Navigation Menu Tabs: Home, Shop, About -->
-            <nav class="flex items-center space-x-1.5 sm:space-x-2 text-[13px] font-semibold text-gray-300/90">
-                <button id="nav-home" onclick="switchMainTab('home')" class="nav-tab-btn nav-tab-active px-3.5 py-1.5 rounded-xl border border-transparent hover:text-white transition-all">
-                    Home
-                </button>
-                <button id="nav-shop" onclick="switchMainTab('shop')" class="nav-tab-btn px-3.5 py-1.5 rounded-xl border border-transparent hover:text-white transition-all flex items-center space-x-2">
-                    <span>Shop</span>
-                    <span class="px-2 py-0.5 text-[10px] font-extrabold bg-gradient-to-r from-[#6355ff] to-pink-500 text-white rounded-full leading-none shadow-sm shadow-pink-500/50">
-                        AUTO
-                    </span>
-                </button>
-                <button id="nav-about" onclick="switchMainTab('about')" class="nav-tab-btn px-3.5 py-1.5 rounded-xl border border-transparent hover:text-white transition-all">
-                    About
-                </button>
-            </nav>
+        <div class="nav-actions">
+          <a href="#pricing" class="btn-ghost">Plans ($5)</a>
+          <a href="https://discord.gg/WMMax2C3z" target="_blank" rel="noopener noreferrer" class="btn-primary">Get Key</a>
         </div>
-
-        <!-- Top-Right Quick Status: Live Device FPS Pill + Discord Tag -->
-        <div class="flex items-center space-x-2.5">
-            <!-- Live Device FPS Pill -->
-            <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-md text-[12px] font-mono">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-gray-300">FPS:</span>
-                <span id="navLiveFps" class="font-bold text-white">60 FPS</span>
-            </div>
-
-            <!-- Discord Handle Quick Copy -->
-            <button onclick="copyDiscordTag()" title="Bấm để sao chép Discord ! x2HieuTrung" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-indigo-100 bg-[#5865F2]/25 hover:bg-[#5865F2]/45 border border-[#5865F2]/50 backdrop-blur-md transition-all shadow-lg shadow-[#5865F2]/15 group">
-                <svg class="w-4 h-4 text-[#8ea1e1] group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-                </svg>
-                <span class="font-mono font-bold tracking-tight">! x2HieuTrung</span>
-            </button>
-        </div>
+      </div>
     </header>
 
-    <!-- ================= MAIN CONTENT CONTAINER ================= -->
-    <main class="relative z-20 flex-1 flex items-center w-full max-w-[1180px] mx-auto px-4 sm:px-6 pt-4 pb-32 md:pb-36">
-        
-        <!-- ======================================================================= -->
-        <!-- TAB 1: HOME — MINIMAL & POETIC + REAL-TIME HARDWARE FPS MONITOR         -->
-        <!-- ======================================================================= -->
-        <section id="tab-home" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            
-            <!-- LEFT SIDE: ONLY NAME & POETIC QUOTE (7 cols) -->
-            <div class="lg:col-span-7 space-y-6 text-left">
-                <!-- Subtle Glowing Badge -->
-                <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-[#1a1236]/80 border border-pink-400/35 backdrop-blur-md shadow-lg shadow-indigo-500/10 animate-float">
-                    <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
-                    <span class="w-2 h-2 rounded-full bg-pink-400 -ml-2.5"></span>
-                    <span class="text-xs font-bold tracking-widest uppercase text-pink-200">
-                        CAO HIẾU TRUNG • OFFICIAL SPACE
-                    </span>
-                </div>
+    <!-- Hero Section over Constellation Mesh -->
+    <section id="top" class="hero-wrap" aria-label="Hero showcase">
+      <div class="hero-inner">
+        <div class="hero-badge"><span class="hero-dot" aria-hidden="true"></span>hieutrung.site &bull; Luau &amp; Automation</div>
+        <h1>Precision scripts &amp;<br />fast key systems</h1>
+        <p>
+          Custom Roblox Luau automation, rollback serverhop tooling, Discord bots, and hardware-locked key infrastructure crafted by x2hieutrung. Click any empty space to burst new nodes into the mesh.
+        </p>
+        <div class="hero-bt">
+          <a href="#pricing" class="hero-btn-main">Lifetime Rollback VBL ($5)</a>
+          <a href="#reviews" class="hero-btn-sec">Buyer Reviews</a>
+          <a href="https://discord.gg/WMMax2C3z" target="_blank" rel="noopener noreferrer" class="hero-btn-sec">Join Discord</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>$5.00</strong>
+            <span>Lifetime Rollback VBL</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4.8 / 5</strong>
+            <span>312 Verified Reviews</span>
+          </div>
+          <div class="hero-stat">
+            <strong>24/7</strong>
+            <span>Discord Support &amp; Resets</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <!-- Main Hero Title: CAO HIẾU TRUNG (Full Vietnamese Diacritics Safe) -->
-                <div>
-                    <h1 class="text-4xl sm:text-6xl lg:text-[66px] font-black tracking-tight name-gradient drop-shadow-[0_6px_30px_rgba(167,139,250,0.48)]">
-                        CAO HIẾU TRUNG
-                    </h1>
-                </div>
+    <!-- About & Stack -->
+    <section id="about" class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Developer Profile</div>
+          <h2 class="section-title">Built for speed, stability &amp; clean state</h2>
+          <p class="section-sub">
+            Focused on resilient automation loops, per-user JSON configuration persistence, teleport state recovery, and Discord webhook telemetry.
+          </p>
+        </div>
+      </div>
 
-                <!-- Poetic Quote Frame -->
-                <div class="poetic-card rounded-3xl p-6 sm:p-8 max-w-[590px] relative overflow-hidden">
-                    <div class="absolute -top-16 -right-16 w-44 h-44 bg-gradient-to-br from-purple-500/25 via-pink-500/20 to-amber-300/15 rounded-full blur-2xl pointer-events-none"></div>
-                    
-                    <div class="relative z-10 space-y-3">
-                        <div class="flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-indigo-300/85">
-                            <span>✦</span>
-                            <span>Nguyệt Ảnh &amp; Tâm Ý</span>
-                            <span>✦</span>
-                        </div>
+      <div class="about-grid">
+        <article class="info-card">
+          <div class="info-card-top">
+            <h3>Roblox Luau Automation</h3>
+            <span class="info-badge">Core</span>
+          </div>
+          <p>
+            Event-safe remote invocation, slot lock protection, rollback serverhop flows, and <code>queue_on_teleport</code> persistence across sessions.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Luau</span>
+            <span class="tech-tag">Compkiller UI</span>
+            <span class="tech-tag">Knit Services</span>
+            <span class="tech-tag">JSON Config</span>
+          </div>
+        </article>
 
-                        <blockquote class="text-xl sm:text-[26px] font-bold tracking-wide poetic-text">
-                            “Trăng dưới nước là trăng trên trời<br />
-                            Người trước mặt là người trong tim”
-                        </blockquote>
-                    </div>
-                </div>
+        <article class="info-card">
+          <div class="info-card-top">
+            <h3>Discord Bots &amp; Webhooks</h3>
+            <span class="info-badge">Bot Ops</span>
+          </div>
+          <p>
+            Automated Discord webhooks with rich embeds, role checks, slash commands, and hosted worker processes on Linux containers.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">discord.js</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Webhooks</span>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-top">
+            <h3>HWID &amp; Key Auth Systems</h3>
+            <span class="info-badge">Security</span>
+          </div>
+          <p>
+            Hardware-locked execution keys, self-service HWID resets, license verification flows, and static raw-script hosting at <code>hieutrung.site</code>.
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">HWID Lock</span>
+            <span class="tech-tag">Key Auth</span>
+            <span class="tech-tag">C++ RPC</span>
+            <span class="tech-tag">hieutrung.site</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Element #446: Rating Summary (Social Proof) -->
+    <section id="reviews" class="container">
+      <div class="section-head" style="justify-content:center;text-align:center;">
+        <div>
+          <div class="eyebrow">Social Proof</div>
+          <h2 class="section-title">Verified buyer feedback</h2>
+          <p class="section-sub" style="margin:8px auto 0;">
+            Hover or focus on any star bar to inspect exact buyer review counts across HieuTrung Dev releases.
+          </p>
+        </div>
+      </div>
+
+      <div class="reviews-stage">
+        <div class="reviews-card-wrap">
+          <!-- Lucian UX/UI Prompt #446 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#446 -->
+          <div class="ux u446" id="ratingSummary446">
+            <div class="u446-w">
+              <div class="u446-avg">
+                <span class="u446-n" aria-hidden="true">0.0</span>
+                <span class="u446-st" role="img">
+                  <svg class="bs" viewBox="0 0 101 18" aria-hidden="true"></svg>
+                  <svg class="fl" viewBox="0 0 101 18" aria-hidden="true"></svg>
+                </span>
+                <span class="u446-dt">312 buyer reviews</span>
+              </div>
+              <ul class="u446-ls" aria-label="Rating distribution"></ul>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- RIGHT SIDE: REAL-TIME HARDWARE FPS MONITOR CARD (5 cols) -->
-            <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                <div class="benchmark-card w-full max-w-[430px] rounded-3xl p-6 sm:p-7 space-y-5 transition-all duration-300">
-                    <!-- Header -->
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="inline-flex items-center space-x-2 text-[11px] font-mono uppercase tracking-wider text-emerald-300">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                <span>Hardware Monitor</span>
-                            </div>
-                            <h2 class="text-[21px] font-extrabold text-white tracking-tight">
-                                Real-Time Device FPS
-                            </h2>
-                        </div>
-                        <span id="detectedHzBadge" class="px-2.5 py-1 rounded-lg bg-indigo-500/25 border border-indigo-400/40 text-[11px] font-mono font-bold text-indigo-200">
-                            60Hz+
-                        </span>
-                    </div>
+    <hr class="divider" />
 
-                    <!-- Huge Live FPS Readout & Progress Bar -->
-                    <div class="p-4 rounded-2xl bg-black/35 border border-white/10 space-y-3.5">
-                        <div class="flex items-baseline justify-between">
-                            <div>
-                                <div class="text-xs font-bold text-gray-200 tracking-wide">LIVE DEVICE FRAMERATE</div>
-                                <div id="fpsStabilityText" class="text-[11px] text-emerald-400 font-mono mt-0.5">
-                                    ● Độ ổn định: Rất mượt
-                                </div>
-                            </div>
-                            <div class="flex items-baseline space-x-1.5">
-                                <span id="realTimeFpsValue" class="text-4xl sm:text-[46px] font-black text-white tracking-tight tabular-nums leading-none drop-shadow-[0_0_20px_rgba(167,139,250,0.65)]">
-                                    60
-                                </span>
-                                <span class="text-xs text-pink-300 font-mono font-bold uppercase">fps</span>
-                            </div>
-                        </div>
+    <!-- Element #423: Pricing Tab (Monthly / Lifetime Rollback VBL - $5) -->
+    <section id="pricing" class="container">
+      <div class="section-head" style="justify-content:center;text-align:center;">
+        <div>
+          <div class="eyebrow">Pricing</div>
+          <h2 class="section-title">Lifetime Rollback VBL &mdash; $5</h2>
+          <p class="section-sub" style="margin:8px auto 0;">
+            Toggle between Monthly and Lifetime access to inspect billing details and claim your key on Discord.
+          </p>
+        </div>
+      </div>
 
-                        <!-- Dynamically Filling Neon Gradient Bar -->
-                        <div class="w-full h-2.5 bg-white/[0.08] rounded-full overflow-hidden">
-                            <div id="realTimeFpsBar" class="h-full bg-gradient-to-r from-[#6355ff] via-[#a855f7] to-pink-400 rounded-full transition-all duration-150 ease-out" style="width: 50%;"></div>
-                        </div>
-
-                        <!-- Live Metrics Row: Frame Time (ms), 1% Low FPS, Peak FPS -->
-                        <div class="grid grid-cols-3 gap-2.5 pt-1 text-center font-mono">
-                            <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
-                                <div class="text-[10px] text-gray-400">Frame Time</div>
-                                <div id="frameTimeMs" class="text-xs font-bold text-indigo-200 mt-0.5">16.7 ms</div>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
-                                <div class="text-[10px] text-gray-400">1% Low FPS</div>
-                                <div id="lowOnePercentFps" class="text-xs font-bold text-amber-300 mt-0.5">58 fps</div>
-                            </div>
-                            <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/5">
-                                <div class="text-[10px] text-gray-400">Peak FPS</div>
-                                <div id="peakFpsValue" class="text-xs font-bold text-emerald-300 mt-0.5">60 fps</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Real-Time Smooth Scrolling FPS Sparkline Graph -->
-                    <div class="space-y-1.5">
-                        <div class="flex items-center justify-between text-[11px] font-mono text-gray-300/80">
-                            <span>Biểu đồ FPS trực tiếp (Real-time Sparkline)</span>
-                            <button onclick="resetFpsStats()" class="text-indigo-300 hover:text-pink-300 underline">Làm mới</button>
-                        </div>
-                        <div class="w-full h-16 rounded-xl bg-black/45 border border-white/10 overflow-hidden p-1">
-                            <canvas id="fpsSparklineCanvas" class="w-full h-full block"></canvas>
-                        </div>
-                    </div>
-
-                    <!-- Interactive Particle Load Test Slider (1x to 5x) -->
-                    <div class="space-y-2 pt-1 border-t border-white/10">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-gray-300 font-medium">Particle Load Test (Mật độ sao &amp; đom đóm):</span>
-                            <span id="particleMultiplierLabel" class="font-mono font-bold text-pink-300">1.0x (30 hạt)</span>
-                        </div>
-                        <input
-                            id="gpuLoadSlider"
-                            type="range"
-                            min="1"
-                            max="5"
-                            step="0.5"
-                            value="1"
-                            class="fps-slider"
-                            oninput="updateParticleLoadMultiplier(this.value)"
-                            aria-label="Particle Load Test Multiplier"
-                        />
-                        <p class="text-[11px] text-gray-400 leading-relaxed">
-                            Đo số FPS thực tế dựa theo tần số quét và phần cứng máy của bạn qua <code class="text-indigo-300">requestAnimationFrame</code>.
-                        </p>
-                    </div>
-                </div>
+      <div class="pricing-stage">
+        <!-- Lucian UX/UI Prompt #423 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#423 -->
+        <div class="ux u423" id="planSwitch423">
+          <div class="u423-seg" role="radiogroup" aria-label="Billing period">
+            <span class="u423-th" aria-hidden="true"></span>
+            <button class="u423-opt" type="button" role="radio" aria-checked="true">Monthly</button>
+            <button class="u423-opt" type="button" role="radio" aria-checked="false" tabindex="-1">Lifetime</button>
+          </div>
+          <div class="u423-card">
+            <div class="u423-hd">
+              <b>Lifetime Rollback VBL</b>
+              <span class="u423-bd">Best value</span>
             </div>
-        </section>
-
-        <!-- ======================================================================= -->
-        <!-- TAB 2: SHOP — DM FOR BUY OR BOT AUTOMATIC (EYE-CATCHING & AESTHETIC)    -->
-        <!-- ======================================================================= -->
-        <section id="tab-shop" class="hidden w-full space-y-8">
-            
-            <!-- Shop Header Section -->
-            <div class="text-center max-w-2xl mx-auto space-y-3">
-                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-mono font-bold">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>BOT AUTOMATIC 24/7 • DIRECT SUPPORT</span>
-                </div>
-                <h2 class="text-3xl sm:text-5xl font-black tracking-tight name-gradient">
-                    SHOP &amp; AUTOMATED SERVICE
-                </h2>
-                <p class="text-sm sm:text-base text-gray-300/90 leading-relaxed">
-                    <strong class="text-pink-300">DM For Buy or Bot Automatic</strong> — Giao dịch tự động 24/7 hoặc liên hệ trực tiếp chính chủ <strong class="text-white">Cao Hiếu Trung</strong>.
-                </p>
+            <div class="u423-pr">
+              <span class="u423-num" aria-hidden="true"></span>
+              <span class="u423-per" id="planSwitchPer">/mo</span>
+              <span class="u423-sr" aria-live="polite"></span>
             </div>
-
-            <!-- TWO CENTERPIECE LUXURY GLASSMORPHISM CARDS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                <!-- CARD 1: DISCORD — DM FOR BUY OR BOT AUTOMATIC -->
-                <div class="shop-luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 overflow-hidden group">
-                    <!-- Glowing Blurple/Magenta Aura -->
-                    <div class="absolute -top-20 -right-20 w-60 h-60 bg-[#5865F2]/30 rounded-full blur-3xl pointer-events-none group-hover:bg-[#5865F2]/45 transition-all"></div>
-
-                    <div class="relative z-10 space-y-5">
-                        <!-- Status Badge Row -->
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                <span>BOT AUTOMATIC 24/7 • ONLINE</span>
-                            </span>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#5865F2]/30 border border-[#5865F2]/60 text-indigo-100">
-                                DISCORD HUB
-                            </span>
-                        </div>
-
-                        <!-- Discord Icon + Handle -->
-                        <div class="flex items-center space-x-4">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#5865F2] via-indigo-600 to-purple-700 flex items-center justify-center shadow-xl shadow-[#5865F2]/40 border border-white/25 group-hover:scale-105 transition-transform shrink-0">
-                                <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="text-xs font-mono uppercase tracking-wider text-indigo-300 font-bold">
-                                    DM For Buy or Bot Automatic
-                                </div>
-                                <h3 class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight mt-0.5 select-all">
-                                    ! x2HieuTrung
-                                </h3>
-                                <div class="text-xs font-mono text-indigo-200/80 mt-0.5">
-                                    Handle: <span class="text-pink-300 font-bold select-all">x2HieuTrung</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Feature Tags -->
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-indigo-200">
-                                ✦ Bot Automatic 24/7
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-pink-200">
-                                ✦ Instant Delivery
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-emerald-200">
-                                ✦ Direct DM Support
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-amber-200">
-                                ✦ Auto Key &amp; Service
-                            </span>
-                        </div>
-
-                        <p class="text-xs sm:text-sm text-gray-300/90 leading-relaxed">
-                            Liên hệ trực tiếp qua Discord <strong class="text-white font-mono">! x2HieuTrung</strong> để mua hàng hoặc sử dụng hệ thống <strong class="text-pink-300">Bot Automatic</strong> tự động xử lý và trả đơn 24/7.
-                        </p>
-                    </div>
-
-                    <!-- Interactive Buttons -->
-                    <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <button onclick="copyDiscordTag()" class="btn-primary-horizon py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center space-x-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            <span>Copy Discord: ! x2HieuTrung</span>
-                        </button>
-                        <button onclick="toggleBotFlowModal()" class="btn-secondary-horizon py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-indigo-200 flex items-center justify-center space-x-2">
-                            <span>Preview Bot Automatic Flow</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- CARD 2: FACEBOOK — DIRECT MESSAGE FOR BUY -->
-                <div class="shop-luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 overflow-hidden group">
-                    <!-- Glowing Cyan/Blue-Violet Aura -->
-                    <div class="absolute -top-20 -right-20 w-60 h-60 bg-blue-500/25 rounded-full blur-3xl pointer-events-none group-hover:bg-pink-500/35 transition-all"></div>
-
-                    <div class="relative z-10 space-y-5">
-                        <!-- Status Badge Row -->
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 border border-sky-400/40 text-sky-300">
-                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-                                <span>DIRECT SUPPORT • VERIFIED</span>
-                            </span>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-pink-500/25 border border-pink-400/50 text-pink-100">
-                                OFFICIAL PROFILE
-                            </span>
-                        </div>
-
-                        <!-- Facebook Icon + Profile Info -->
-                        <div class="flex items-center space-x-4">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-600 to-pink-500 flex items-center justify-center shadow-xl shadow-blue-500/35 border border-white/25 group-hover:scale-105 transition-transform shrink-0">
-                                <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="text-xs font-mono uppercase tracking-wider text-pink-300 font-bold">
-                                    Direct Message For Buy
-                                </div>
-                                <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5">
-                                    Cao Hiếu Trung
-                                </h3>
-                                <div class="text-xs font-mono text-sky-200/90 truncate max-w-[230px] sm:max-w-[280px] mt-0.5">
-                                    facebook.com/cao.hieu.77312
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Feature Tags -->
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-pink-200">
-                                ✦ DM For Buy
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-sky-200">
-                                ✦ Fast Response
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-indigo-200">
-                                ✦ 1-on-1 Support
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-white/[0.07] border border-white/10 text-xs font-semibold text-emerald-200">
-                                ✦ Trusted Seller
-                            </span>
-                        </div>
-
-                        <p class="text-xs sm:text-sm text-gray-300/90 leading-relaxed">
-                            Nhắn tin trực tiếp qua Facebook cá nhân của <strong class="text-white">Cao Hiếu Trung</strong> để mua hàng, nhận tư vấn nhanh chóng và bảo hành uy tín 1-1.
-                        </p>
-                    </div>
-
-                    <!-- Interactive Buttons -->
-                    <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <a href="https://www.facebook.com/cao.hieu.77312" target="_blank" rel="noopener noreferrer" class="btn-primary-horizon py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center space-x-2">
-                            <span>Nhắn Tin Facebook Ngay</span>
-                            <span>↗</span>
-                        </a>
-                        <button onclick="copyFacebookLink()" class="btn-secondary-horizon py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-pink-200 flex items-center justify-center space-x-2">
-                            <span>Copy Link Facebook</span>
-                        </button>
-                    </div>
-                </div>
-
+            <div class="u423-sub">
+              <span>Billed monthly</span>
+              <span>$5 one-time &bull; Lifetime Rollback VBL</span>
             </div>
+            <ul class="u423-ls">
+              <li><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3.2 7.4 2.5 2.5 5.1-5.6"/></svg>17-slot Style &amp; Ability Auto Roll</li>
+              <li><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3.2 7.4 2.5 2.5 5.1-5.6"/></svg>Force Rollback &amp; Serverhop</li>
+              <li><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m3.2 7.4 2.5 2.5 5.1-5.6"/></svg>Discord @everyone Webhook &amp; Resets</li>
+            </ul>
+            <button class="u423-go" type="button" id="planSwitchCtaBtn">Get Monthly Plan ($2)</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- INLINE INTERACTIVE BOT AUTOMATIC FLOW PREVIEW -->
-            <div id="botFlowPreviewBox" class="shop-luxury-card rounded-3xl p-6 sm:p-7 space-y-5 border border-indigo-400/35">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5865F2] to-pink-500 flex items-center justify-center font-mono font-black text-xs text-white shadow-lg">
-                            BOT
-                        </div>
-                        <div>
-                            <div class="flex items-center space-x-2">
-                                <h4 class="text-base sm:text-lg font-extrabold text-white">
-                                    Preview Bot Automatic Flow — ! x2HieuTrung
-                                </h4>
-                                <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-[#5865F2] text-white">
-                                    24/7 AUTO
-                                </span>
-                            </div>
-                            <p class="text-xs text-gray-300/80">
-                                Bấm vào từng bước để xem quy trình mua hàng tự động qua Bot hoặc DM trực tiếp.
-                            </p>
-                        </div>
-                    </div>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong>HieuTrung Dev</strong> &bull; <code>hieutrung.site</code> &bull; All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a href="#top">Hero</a>
+          <a href="#about">About</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#pricing">Pricing</a>
+          <a href="https://discord.gg/WMMax2C3z" target="_blank" rel="noopener noreferrer">Discord Server</a>
+        </div>
+      </div>
+    </footer>
+  </div>
 
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="simulateBotCommand('/buy-auto')" class="px-3 py-1.5 rounded-xl bg-[#5865F2]/35 hover:bg-[#5865F2]/60 border border-[#5865F2]/60 text-xs font-mono font-bold text-white transition-all">
-                            1. /buy-auto
-                        </button>
-                        <button onclick="simulateBotCommand('/instant-delivery')" class="px-3 py-1.5 rounded-xl bg-purple-500/25 hover:bg-purple-500/50 border border-purple-400/50 text-xs font-mono font-bold text-purple-100 transition-all">
-                            2. /instant-delivery
-                        </button>
-                        <button onclick="simulateBotCommand('/dm-support')" class="px-3 py-1.5 rounded-xl bg-pink-500/25 hover:bg-pink-500/50 border border-pink-400/50 text-xs font-mono font-bold text-pink-100 transition-all">
-                            3. /dm-support
-                        </button>
-                    </div>
-                </div>
-
-                <div id="botEmbedContent" class="p-4 rounded-2xl bg-[#19182c]/95 border-l-4 border-pink-400 space-y-2 text-xs sm:text-sm">
-                    <div class="font-bold text-pink-300">
-                        ✦ HỆ THỐNG BOT AUTOMATIC &amp; DM TRỰC TIẾP (! x2HieuTrung)
-                    </div>
-                    <p class="text-gray-200 leading-relaxed">
-                        Nhắn tin trực tiếp qua Discord <strong class="text-white font-mono">! x2HieuTrung</strong> hoặc Facebook <strong class="text-white">Cao Hiếu Trung</strong> để đặt mua và nhận hỗ trợ tự động ngay lập tức 24/7.
-                    </p>
-                </div>
-            </div>
-
-            <!-- BOTTOM DECORATIVE SHOWCASE ROW (3 AESTHETIC CARDS WITH STAR / GEM / SHIELD ICONS) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Showcase 1: Star Icon -->
-                <div class="poetic-card rounded-2xl p-5 flex items-start space-x-4 border border-indigo-400/25 hover:border-indigo-400/55 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2L14.9 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.1 8.6L12 2Z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-extrabold text-white">Bot Automatic 24/7</h4>
-                        <p class="text-xs text-gray-300/85 mt-1 leading-relaxed">
-                            Hệ thống bot tự động xử lý giao dịch và hỗ trợ tức thì mọi khung giờ.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Showcase 2: Shield Icon -->
-                <div class="poetic-card rounded-2xl p-5 flex items-start space-x-4 border border-pink-400/25 hover:border-pink-400/55 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-pink-300 shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2ZM10.6 16.2L7.4 13L8.8 11.6L10.6 13.4L15.2 8.8L16.6 10.2L10.6 16.2Z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-extrabold text-white">Uy Tín &amp; Bảo Mật</h4>
-                        <p class="text-xs text-gray-300/85 mt-1 leading-relaxed">
-                            Cam kết chất lượng, hỗ trợ trực tiếp chính chủ Cao Hiếu Trung.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Showcase 3: Gem Icon -->
-                <div class="poetic-card rounded-2xl p-5 flex items-start space-x-4 border border-emerald-400/25 hover:border-emerald-400/55 transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M6 3H18L22 9L12 21L2 9L6 3ZM12 17.8L18.8 9.5H5.2L12 17.8Z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-extrabold text-white">Hỗ Trợ Nhanh Chóng</h4>
-                        <p class="text-xs text-gray-300/85 mt-1 leading-relaxed">
-                            Nhắn tin trực tiếp qua Facebook hoặc Discord <span class="font-mono text-white">! x2HieuTrung</span> để được tư vấn ngay.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- ======================================================================= -->
-        <!-- TAB 3: ABOUT — PERSONAL POETIC PROFILE & DIRECT LINKS                   -->
-        <!-- ======================================================================= -->
-        <section id="tab-about" class="hidden w-full max-w-3xl mx-auto">
-            <div class="shop-luxury-card rounded-3xl p-7 sm:p-10 space-y-7 text-center relative overflow-hidden">
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-gradient-to-br from-indigo-500/25 via-purple-500/20 to-pink-500/25 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="relative z-10 space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 mx-auto flex items-center justify-center shadow-xl shadow-purple-500/30 border border-white/25">
-                        <span class="font-black text-xl text-white">HT</span>
-                    </div>
-
-                    <h2 class="text-3xl sm:text-5xl font-black name-gradient">
-                        CAO HIẾU TRUNG
-                    </h2>
-
-                    <blockquote class="text-lg sm:text-2xl font-bold poetic-text max-w-xl mx-auto">
-                        “Trăng dưới nước là trăng trên trời<br />
-                        Người trước mặt là người trong tim”
-                    </blockquote>
-                </div>
-
-                <!-- Direct Contact Links in About -->
-                <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-                    <a href="https://www.facebook.com/cao.hieu.77312" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-pink-400/35 transition-all flex items-center justify-between group">
-                        <div class="flex items-center space-x-3 text-left">
-                            <div class="w-10 h-10 rounded-xl bg-blue-500/25 border border-blue-400/40 flex items-center justify-center text-blue-300">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="text-xs text-pink-200 font-mono">Facebook Chính Chủ</div>
-                                <div class="text-sm font-bold text-white">Cao Hiếu Trung</div>
-                            </div>
-                        </div>
-                        <span class="text-pink-300 group-hover:translate-x-1 transition-transform">↗</span>
-                    </a>
-
-                    <button onclick="copyDiscordTag()" class="p-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-indigo-400/35 transition-all flex items-center justify-between group text-left">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-[#5865F2]/25 border border-[#5865F2]/50 flex items-center justify-center text-indigo-300">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="text-xs text-indigo-200 font-mono">Discord (Copy)</div>
-                                <div class="text-sm font-bold font-mono text-white">! x2HieuTrung</div>
-                            </div>
-                        </div>
-                        <span class="text-xs font-mono text-indigo-300">Copy</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ================= FLOATING CUSTOMIZATION BAR (BOTTOM RIGHT) ================= -->
-    <div class="fixed bottom-4 right-4 z-30 flex items-center space-x-2 bg-[#161129]/85 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-xl shadow-2xl text-xs">
-        <span class="text-indigo-300 font-semibold hidden sm:inline">Hiệu ứng nền:</span>
-        <button onclick="spawnMeteorShower()" class="px-2.5 py-1 rounded-lg bg-indigo-600/40 hover:bg-indigo-600/70 border border-indigo-400/30 text-white font-medium transition-colors">
-            ☄️ Sao băng
-        </button>
-        <button onclick="cycleSkyTheme()" class="px-2.5 py-1 rounded-lg bg-pink-600/30 hover:bg-pink-600/60 border border-pink-400/30 text-white font-medium transition-colors">
-            🌕 Đổi màu trời
-        </button>
+  <!-- Purchase / Discord Modal -->
+  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Claim Access on Discord</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="modalDesc" style="margin:0;font-size:13px;line-height:1.6;color:var(--ux-ink-2);"></p>
+      <div class="card-actions" style="margin-top:16px;">
+        <a href="https://discord.gg/WMMax2C3z" target="_blank" rel="noopener noreferrer" class="btn-sm btn-sm-primary">Open Discord (discord.gg/WMMax2C3z)</a>
+        <button type="button" class="btn-sm" id="modalCopyInviteBtn">Copy Invite Link</button>
+      </div>
     </div>
+  </div>
 
-    <!-- ================= REAL-TIME FPS & PIXEL MOONLIGHT WATER SCRIPT ================= -->
-    <script>
-        /* -------------------------------------------------------------------------- */
-        /* 1. TAB SWITCHING, CLIPBOARD & BOT FLOW PREVIEW                             */
-        /* -------------------------------------------------------------------------- */
-        function switchMainTab(tabName) {
-            const tabs = ['home', 'shop', 'about'];
-            tabs.forEach(t => {
-                const section = document.getElementById('tab-' + t);
-                const navBtn = document.getElementById('nav-' + t);
-                if (section) section.classList.toggle('hidden', t !== tabName);
-                if (navBtn) navBtn.classList.toggle('nav-tab-active', t === tabName);
-            });
+
+  <!-- Element #450: Back to top + support buttons (Gemini AI EN/VI) -->
+  <!-- Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450 -->
+  <div class="ux u450" id="u450SupportWidget">
+    <button type="button" class="u450-top is-hide" aria-label="Back to top">
+      <svg class="rg" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="tr" cx="22" cy="22" r="19.5" />
+        <circle class="pr" cx="22" cy="22" r="19.5" />
+      </svg>
+      <svg class="ar" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M9 14.5V4M4.5 8 9 3.5 13.5 8" />
+      </svg>
+    </button>
+    <div class="u450-fab">
+      <button type="button" class="u450-open" aria-label="Open support chat" aria-expanded="false">
+        <svg viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 3.5c5.8 0 10.5 3.9 10.5 8.8s-4.7 8.8-10.5 8.8c-1.2 0-2.4-.2-3.5-.5L4.6 22.4l1.3-4.3C4 16.5 2.5 14.5 2.5 12.3 2.5 7.4 7.2 3.5 13 3.5z" />
+          <circle cx="8.6" cy="12.4" r="1.4" />
+          <circle cx="13" cy="12.4" r="1.4" />
+          <circle cx="17.4" cy="12.4" r="1.4" />
+        </svg>
+      </button>
+      <div class="u450-p" role="dialog" aria-label="HieuTrung Dev Support">
+        <div class="u450-hd" style="--i:0">
+          <span class="u450-av" aria-hidden="true">
+            <svg viewBox="0 0 20 20">
+              <path d="M4 11V9.5a6 6 0 0 1 12 0V11" />
+              <rect x="2.6" y="10.2" width="3.4" height="5" rx="1.4" />
+              <rect x="14" y="10.2" width="3.4" height="5" rx="1.4" />
+              <path d="M15.7 15.2c0 1.6-1.6 2.6-4.2 2.6" />
+            </svg>
+          </span>
+          <div>
+            <b>HieuTrung Support</b>
+            <span>Online &bull; EN / VI</span>
+          </div>
+          <button type="button" class="u450-x" aria-label="Close support chat">
+            <svg viewBox="0 0 14 14" aria-hidden="true">
+              <path d="M3 3l8 8M11 3l-8 8" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="u450-msgs" style="--i:1" aria-live="polite">
+          <p class="u450-bb">Hi! Ask me anything — general questions, Lifetime Rollback VBL ($5), or Discord support.&#10;Xin chào! Hỏi mình bất kỳ câu hỏi nào hoặc tư vấn gói $5 nhé!</p>
+        </div>
+
+        <form class="u450-f" style="--i:2">
+          <input class="u450-in" type="text" aria-label="Message" placeholder="Ask in English or Tiếng Việt..." autocomplete="off" />
+          <button type="submit" class="u450-sd" aria-label="Send">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 13V3.5M3.8 7.4 8 3.2l4.2 4.2" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DISCORD_INVITE = "https://discord.gg/WMMax2C3z";
+
+      // Toast helper
+      const toastEl = document.getElementById("toastEl");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
         }
+      }
 
-        function showToast(msg) {
-            const toast = document.getElementById('toastNotification');
-            const toastMsg = document.getElementById('toastMessage');
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = msg;
-            toast.classList.remove('translate-x-full', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-x-full', 'opacity-0');
-            }, 2600);
-        }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
 
-        function copyTextToClipboard(text, message) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(message);
-        }
+      // Modal logic
+      const modal = document.getElementById("actionModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalCopyInviteBtn = document.getElementById("modalCopyInviteBtn");
 
-        function copyDiscordTag() {
-            copyTextToClipboard('! x2HieuTrung', 'Đã sao chép Discord: ! x2HieuTrung');
-        }
+      function openModal({ title, desc }) {
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modal.classList.add("is-open");
+      }
 
-        function copyFacebookLink() {
-            copyTextToClipboard('https://www.facebook.com/cao.hieu.77312', 'Đã sao chép Link Facebook: facebook.com/cao.hieu.77312');
-        }
+      function closeModal() {
+        modal.classList.remove("is-open");
+      }
 
-        function toggleBotFlowModal() {
-            const flowBox = document.getElementById('botFlowPreviewBox');
-            if (flowBox) {
-                flowBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                simulateBotCommand('/buy-auto');
-            }
-        }
+      closeModalBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+      modalCopyInviteBtn.addEventListener("click", () => {
+        copyText(DISCORD_INVITE, "Copied Discord invite: discord.gg/WMMax2C3z");
+      });
 
-        function simulateBotCommand(cmd) {
-            const box = document.getElementById('botEmbedContent');
-            if (!box) return;
-
-            if (cmd === '/buy-auto') {
-                box.innerHTML = `
-                    <div class="font-bold text-emerald-300">
-                        ✓ BƯỚC 1 [/buy-auto] — MUA HÀNG TỰ ĐỘNG QUA BOT 24/7
-                    </div>
-                    <p class="text-gray-200 leading-relaxed">
-                        Kết bạn hoặc gửi tin nhắn tới Discord <strong class="text-white font-mono">! x2HieuTrung</strong>. Bot Automatic hoạt động 24/7 sẽ hướng dẫn và tạo đơn tự động ngay lập tức.
-                    </p>
-                `;
-            } else if (cmd === '/instant-delivery') {
-                box.innerHTML = `
-                    <div class="font-bold text-amber-300">
-                        ✦ BƯỚC 2 [/instant-delivery] — XÁC NHẬN &amp; BÀN GIAO TỨC THÌ
-                    </div>
-                    <p class="text-gray-200 leading-relaxed">
-                        Sau khi xác nhận giao dịch, hệ thống Bot tự động gửi sản phẩm/dịch vụ trong vài giây mà không cần chờ đợi.
-                    </p>
-                `;
-            } else if (cmd === '/dm-support') {
-                box.innerHTML = `
-                    <div class="font-bold text-pink-300">
-                        ★ BƯỚC 3 [/dm-support] — HỖ TRỢ TRỰC TIẾP 1-1 CHÍNH CHỦ
-                    </div>
-                    <p class="text-gray-200 leading-relaxed">
-                        Cần tư vấn trực tiếp? Nhắn ngay qua Facebook <a href="https://www.facebook.com/cao.hieu.77312" target="_blank" class="text-pink-300 underline font-mono">facebook.com/cao.hieu.77312</a> hoặc Discord <strong class="text-indigo-300 font-mono">! x2HieuTrung</strong>.
-                    </p>
-                `;
-            }
-            showToast(`Đang xem quy trình: ${cmd}`);
-        }
-
-        /* -------------------------------------------------------------------------- */
-        /* 2. REAL-TIME HARDWARE FPS MONITOR (requestAnimationFrame)                  */
-        /* -------------------------------------------------------------------------- */
-        const realTimeFpsValue = document.getElementById('realTimeFpsValue');
-        const navLiveFps = document.getElementById('navLiveFps');
-        const realTimeFpsBar = document.getElementById('realTimeFpsBar');
-        const frameTimeMs = document.getElementById('frameTimeMs');
-        const lowOnePercentFps = document.getElementById('lowOnePercentFps');
-        const peakFpsValue = document.getElementById('peakFpsValue');
-        const detectedHzBadge = document.getElementById('detectedHzBadge');
-        const fpsStabilityText = document.getElementById('fpsStabilityText');
-        const sparkCanvas = document.getElementById('fpsSparklineCanvas');
-        const sparkCtx = sparkCanvas ? sparkCanvas.getContext('2d') : null;
-
-        let frameTimestamps = [];
-        let fpsHistory = [];
-        const MAX_HISTORY_POINTS = 55;
-        let peakRecordedFps = 0;
-        let lastUiUpdateTime = performance.now();
-        let lastFrameTime = performance.now();
-
-        function resetFpsStats() {
-            peakRecordedFps = 0;
-            fpsHistory = [];
-            showToast('Đã làm mới bộ đếm FPS thực tế!');
-        }
-
-        function drawFpsSparkline() {
-            if (!sparkCanvas || !sparkCtx) return;
-            const w = sparkCanvas.width = sparkCanvas.clientWidth || 320;
-            const h = sparkCanvas.height = sparkCanvas.clientHeight || 54;
-
-            sparkCtx.clearRect(0, 0, w, h);
-            if (fpsHistory.length < 2) return;
-
-            const maxScale = Math.max(120, peakRecordedFps + 15);
-            sparkCtx.beginPath();
-            for (let i = 0; i < fpsHistory.length; i++) {
-                const x = (i / (MAX_HISTORY_POINTS - 1)) * w;
-                const ratio = Math.min(1, Math.max(0.06, fpsHistory[i] / maxScale));
-                const y = h - ratio * (h - 10) - 5;
-                if (i === 0) sparkCtx.moveTo(x, y);
-                else sparkCtx.lineTo(x, y);
-            }
-
-            sparkCtx.strokeStyle = '#e879f9';
-            sparkCtx.lineWidth = 2;
-            sparkCtx.stroke();
-
-            sparkCtx.lineTo(((fpsHistory.length - 1) / (MAX_HISTORY_POINTS - 1)) * w, h);
-            sparkCtx.lineTo(0, h);
-            sparkCtx.closePath();
-            const grad = sparkCtx.createLinearGradient(0, 0, 0, h);
-            grad.addColorStop(0, 'rgba(232, 121, 249, 0.35)');
-            grad.addColorStop(1, 'rgba(99, 85, 255, 0.0)');
-            sparkCtx.fillStyle = grad;
-            sparkCtx.fill();
-        }
-
-        function updateRealHardwareFps(now) {
-            const delta = now - lastFrameTime;
-            lastFrameTime = now;
-
-            frameTimestamps.push(now);
-            while (frameTimestamps.length > 0 && frameTimestamps[0] <= now - 1000) {
-                frameTimestamps.shift();
-            }
-
-            if (now - lastUiUpdateTime >= 160) {
-                lastUiUpdateTime = now;
-                const currentFps = Math.max(1, frameTimestamps.length);
-                const ms = delta > 0 ? delta.toFixed(1) : (1000 / currentFps).toFixed(1);
-
-                if (frameTimestamps.length > 8 && currentFps > peakRecordedFps) {
-                    peakRecordedFps = currentFps;
-                }
-
-                fpsHistory.push(currentFps);
-                if (fpsHistory.length > MAX_HISTORY_POINTS) {
-                    fpsHistory.shift();
-                }
-
-                // Compute 1% Low FPS from sorted history
-                const sorted = [...fpsHistory].sort((a, b) => a - b);
-                const lowOnePercent = sorted.length > 0 ? sorted[0] : currentFps;
-
-                if (realTimeFpsValue) realTimeFpsValue.textContent = currentFps;
-                if (navLiveFps) navLiveFps.textContent = `${currentFps} FPS`;
-                if (frameTimeMs) frameTimeMs.textContent = `${ms} ms`;
-                if (lowOnePercentFps) lowOnePercentFps.textContent = `${lowOnePercent} fps`;
-                if (peakFpsValue) peakFpsValue.textContent = `${peakRecordedFps || currentFps} fps`;
-
-                let tierHz = '60Hz';
-                if (peakRecordedFps >= 200) tierHz = '240Hz+';
-                else if (peakRecordedFps >= 155) tierHz = '165Hz';
-                else if (peakRecordedFps >= 130) tierHz = '144Hz';
-                else if (peakRecordedFps >= 100) tierHz = '120Hz';
-                else if (peakRecordedFps >= 70) tierHz = '75Hz / 90Hz';
-                if (detectedHzBadge) detectedHzBadge.textContent = tierHz;
-
-                const barPercent = Math.min(100, Math.max(12, (currentFps / 165) * 100));
-                if (realTimeFpsBar) realTimeFpsBar.style.width = `${barPercent}%`;
-
-                if (fpsStabilityText) {
-                    if (currentFps >= 55) {
-                        fpsStabilityText.textContent = '● Độ ổn định: Rất mượt (Optimal)';
-                        fpsStabilityText.className = 'text-[11px] text-emerald-400 font-mono mt-0.5';
-                    } else if (currentFps >= 30) {
-                        fpsStabilityText.textContent = '● Độ ổn định: Ổn định';
-                        fpsStabilityText.className = 'text-[11px] text-amber-300 font-mono mt-0.5';
-                    } else {
-                        fpsStabilityText.textContent = '● Độ ổn định: Tải đồ họa cao';
-                        fpsStabilityText.className = 'text-[11px] text-rose-400 font-mono mt-0.5';
-                    }
-                }
-
-                drawFpsSparkline();
-            }
-        }
-
-        /* -------------------------------------------------------------------------- */
-        /* 3. PIXEL-ART SUNSET, SKY MOON & SHIMMERING WATER REFLECTION CANVAS         */
-        /* -------------------------------------------------------------------------- */
-        const canvas = document.getElementById('pixelCanvas');
-        const ctx = canvas.getContext('2d');
-
-        const PIXEL_SCALE = 3;
-        let pWidth = 0;
-        let pHeight = 0;
-
-        let targetMouseX = 0;
-        let targetMouseY = 0;
-        let currentMouseX = 0;
-        let currentMouseY = 0;
-
-        window.addEventListener('mousemove', (e) => {
-            targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-            targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-        });
-
-        const skyThemes = [
-            // Theme 0: Sunset Horizon ("Trăng dưới nước là trăng trên trời")
-            [
-                { stop: 0.00, color: [10, 11, 26] },
-                { stop: 0.36, color: [24, 18, 48] },
-                { stop: 0.62, color: [74, 30, 88] },
-                { stop: 0.78, color: [152, 52, 98] },
-                { stop: 0.88, color: [224, 104, 80] },
-                { stop: 1.00, color: [248, 174, 98] }
-            ],
-            // Theme 1: Midnight Moon Reflection
-            [
-                { stop: 0.00, color: [5, 7, 20] },
-                { stop: 0.42, color: [16, 20, 52] },
-                { stop: 0.70, color: [48, 34, 96] },
-                { stop: 0.86, color: [110, 58, 138] },
-                { stop: 1.00, color: [188, 118, 182] }
-            ],
-            // Theme 2: Rose Nebula
-            [
-                { stop: 0.00, color: [14, 9, 24] },
-                { stop: 0.42, color: [48, 18, 46] },
-                { stop: 0.70, color: [128, 34, 68] },
-                { stop: 0.86, color: [215, 82, 98] },
-                { stop: 1.00, color: [252, 186, 134] }
-            ]
+      // =====================================================================
+      // Element #388: Word-by-word focus typography & entrance
+      // =====================================================================
+      (function () {
+        const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const targets = [
+          { el: document.querySelector(".hero-inner h1"), grad: true, baseDelay: 0 },
+          { el: document.querySelector(".hero-inner p"), grad: false, baseDelay: 4 },
+          { el: document.querySelector("#about .section-title"), grad: false, baseDelay: 0 },
+          { el: document.querySelector("#about .section-sub"), grad: false, baseDelay: 3 }
         ];
-        let currentThemeIdx = 0;
 
-        function cycleSkyTheme() {
-            currentThemeIdx = (currentThemeIdx + 1) % skyThemes.length;
-            const names = ['Hoàng Hôn Tím Hồng', 'Trăng Đêm Huyền Ảo', 'Tinh Vân Hồng Ánh Trăng'];
-            showToast(`Đã đổi màu trời: ${names[currentThemeIdx]}`);
+        function splitWords(el, useGrad, baseDelay) {
+          if (!el) return;
+          el.classList.add("u388-line");
+          let wordIdx = baseDelay || 0;
+          const nodes = Array.from(el.childNodes);
+          el.innerHTML = "";
+          nodes.forEach((node) => {
+            if (node.nodeName === "BR") {
+              el.appendChild(document.createElement("br"));
+              return;
+            }
+            const text = node.textContent || "";
+            const parts = text.split(/(\s+)/);
+            parts.forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                el.appendChild(document.createTextNode(" "));
+              } else {
+                const span = document.createElement("span");
+                span.className = "u388-w" + (useGrad ? " u388-grad-w" : "");
+                span.textContent = part;
+                span.style.setProperty("--i", wordIdx++);
+                el.appendChild(span);
+              }
+            });
+          });
+          if (rm) {
+            el.classList.add("in");
+          }
         }
 
-        let stars = [];
-        let fireflies = [];
-        let shootingStars = [];
-        let clouds = [];
-        let farCity = [];
-        let nearCity = [];
-        let fireflyMultiplier = 1;
+        targets.forEach((t) => splitWords(t.el, t.grad, t.baseDelay));
 
-        function updateParticleLoadMultiplier(val) {
-            fireflyMultiplier = parseFloat(val) || 1;
-            const totalCount = Math.round(30 * fireflyMultiplier);
-            const label = document.getElementById('particleMultiplierLabel');
-            if (label) label.textContent = `${fireflyMultiplier.toFixed(1)}x (${totalCount} hạt)`;
-            initFireflies(totalCount);
-        }
-
-        function initFireflies(count) {
-            fireflies = [];
-            for (let i = 0; i < count; i++) {
-                fireflies.push({
-                    x: Math.random() * (pWidth || 400),
-                    y: Math.random() * (pHeight || 300),
-                    vx: (Math.random() - 0.5) * 0.25,
-                    vy: (Math.random() - 0.5) * 0.18,
-                    phase: Math.random() * Math.PI * 2,
-                    color: Math.random() > 0.5 ? '#fde68a' : '#f472b6'
-                });
-            }
-        }
-
-        function generateSceneObjects() {
-            stars = [];
-            const starCount = Math.floor((pWidth * pHeight) / 360);
-            for (let i = 0; i < starCount; i++) {
-                stars.push({
-                    x: Math.floor(Math.random() * pWidth),
-                    y: Math.floor(Math.random() * (pHeight * 0.64)),
-                    size: Math.random() > 0.86 ? 2 : 1,
-                    twinkleSpeed: 0.02 + Math.random() * 0.04,
-                    phase: Math.random() * Math.PI * 2
-                });
-            }
-
-            clouds = [
-                { x: pWidth * 0.08, y: pHeight * 0.54, w: 56, h: 8, speed: 0.03 },
-                { x: pWidth * 0.34, y: pHeight * 0.48, w: 46, h: 7, speed: 0.022 },
-                { x: pWidth * 0.66, y: pHeight * 0.52, w: 62, h: 9, speed: 0.035 },
-                { x: pWidth * 0.84, y: pHeight * 0.60, w: 48, h: 6, speed: 0.018 }
-            ];
-
-            farCity = [];
-            let cx = -20;
-            while (cx < pWidth + 40) {
-                const bw = 8 + Math.floor(Math.random() * 16);
-                const bh = 10 + Math.floor(Math.random() * 26);
-                farCity.push({ x: cx, w: bw, h: bh });
-                cx += bw - 1;
-            }
-
-            nearCity = [];
-            cx = -20;
-            while (cx < pWidth + 40) {
-                const bw = 10 + Math.floor(Math.random() * 20);
-                const bh = 8 + Math.floor(Math.random() * 24);
-                const windows = [];
-                for (let wy = 3; wy < bh - 3; wy += 4) {
-                    for (let wx = 2; wx < bw - 3; wx += 4) {
-                        if (Math.random() > 0.65) {
-                            windows.push({ rx: wx, ry: wy, lit: Math.random() > 0.25 });
-                        }
-                    }
+        if (!rm) {
+          if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in");
+                  io.unobserve(entry.target);
                 }
-                nearCity.push({ x: cx, w: bw, h: bh, windows });
-                cx += bw + Math.floor(Math.random() * 2);
-            }
-
-            initFireflies(Math.round(30 * fireflyMultiplier));
+              });
+            }, { threshold: 0.15 });
+            targets.forEach((t) => { if (t.el) io.observe(t.el); });
+          } else {
+            setTimeout(() => {
+              targets.forEach((t) => { if (t.el) t.el.classList.add("in"); });
+            }, 40);
+          }
         }
+      })();
 
-        function spawnMeteorShower() {
-            for (let i = 0; i < 4; i++) {
-                setTimeout(() => {
-                    shootingStars.push({
-                        x: Math.random() * pWidth * 0.8 + pWidth * 0.1,
-                        y: Math.random() * pHeight * 0.3,
-                        vx: -2.4 - Math.random() * 1.4,
-                        vy: 1.1 + Math.random() * 0.8,
-                        length: 12 + Math.floor(Math.random() * 10),
-                        life: 1.0
-                    });
-                }, i * 200);
-            }
-        }
+      // =====================================================================
+      // Element #341: Full-Viewport Cursor-Linked Constellation Mesh
+      // =====================================================================
+      (function () {
+        const root = document.getElementById("constellationBg341");
+        if (!root) return;
+        const cv = root.querySelector(".u341-cv");
+        const cx = cv.getContext("2d");
+        const ct = root.querySelector(".u341-ct");
+        const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let W = window.innerWidth || 1280;
+        let H = window.innerHeight || 800;
+        let dpr = Math.min(2, window.devicePixelRatio || 1);
+        const LINK = 95;
+        const PL = 145;
+        const MAX = 140;
+        const P = [];
+        let ptr = null;
 
         function resizeCanvas() {
-            pWidth = Math.ceil(window.innerWidth / PIXEL_SCALE);
-            pHeight = Math.ceil(window.innerHeight / PIXEL_SCALE);
-            canvas.width = pWidth;
-            canvas.height = pHeight;
-            generateSceneObjects();
+          W = window.innerWidth || 1280;
+          H = window.innerHeight || 800;
+          dpr = Math.min(2, window.devicePixelRatio || 1);
+          cv.width = Math.floor(W * dpr);
+          cv.height = Math.floor(H * dpr);
+          cx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        window.addEventListener('resize', resizeCanvas);
+        function add(x, y, vx, vy, born) {
+          P.push({ x: x, y: y, vx: vx, vy: vy, b: born || 0 });
+          if (P.length > MAX) P.shift();
+        }
+
         resizeCanvas();
-
-        function interpolateColor(stops, t) {
-            t = Math.max(0, Math.min(1, t));
-            for (let i = 0; i < stops.length - 1; i++) {
-                const s1 = stops[i];
-                const s2 = stops[i + 1];
-                if (t >= s1.stop && t <= s2.stop) {
-                    const localT = (t - s1.stop) / (s2.stop - s1.stop);
-                    const r = Math.round(s1.color[0] + (s2.color[0] - s1.color[0]) * localT);
-                    const g = Math.round(s1.color[1] + (s2.color[1] - s1.color[1]) * localT);
-                    const b = Math.round(s1.color[2] + (s2.color[2] - s1.color[2]) * localT);
-                    return `rgb(${r},${g},${b})`;
-                }
-            }
-            const last = stops[stops.length - 1].color;
-            return `rgb(${last[0]},${last[1]},${last[2]})`;
+        const initialCount = Math.min(105, Math.max(68, Math.floor((W * H) / 14500)));
+        for (let i = 0; i < initialCount; i++) {
+          add(
+            Math.random() * W,
+            Math.random() * H,
+            (Math.random() - 0.5) * 22,
+            (Math.random() - 0.5) * 22
+          );
         }
 
-        let timeTick = 0;
-
-        function renderScene(now) {
-            updateRealHardwareFps(now);
-            timeTick += 0.016;
-
-            currentMouseX += (targetMouseX - currentMouseX) * 0.05;
-            currentMouseY += (targetMouseY - currentMouseY) * 0.05;
-
-            const waterLineY = Math.floor(pHeight * 0.82);
-
-            // 1. Draw Pixel Sky Gradient above waterLineY
-            const activeStops = skyThemes[currentThemeIdx];
-            const bandHeight = 2;
-            for (let y = 0; y < waterLineY; y += bandHeight) {
-                ctx.fillStyle = interpolateColor(activeStops, y / waterLineY);
-                ctx.fillRect(0, y, pWidth, bandHeight);
+        function draw(now) {
+          cx.clearRect(0, 0, W, H);
+          let links = 0;
+          for (let a = 0; a < P.length; a++) {
+            for (let b = a + 1; b < P.length; b++) {
+              const dx = P[a].x - P[b].x;
+              const dy = P[a].y - P[b].y;
+              if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
+              const d = Math.hypot(dx, dy);
+              if (d > LINK) continue;
+              links++;
+              const hue = 210 + (P[a].x / W) * 90;
+              cx.strokeStyle = "hsla(" + hue.toFixed(0) + ",90%,75%," + ((1 - d / LINK) * 0.45).toFixed(2) + ")";
+              cx.lineWidth = 1;
+              cx.beginPath();
+              cx.moveTo(P[a].x, P[a].y);
+              cx.lineTo(P[b].x, P[b].y);
+              cx.stroke();
             }
-
-            // 2. Twinkling Stars
-            const starParallaxX = Math.round(currentMouseX * 3);
-            const starParallaxY = Math.round(currentMouseY * 2);
-            for (const s of stars) {
-                const alpha = 0.35 + 0.65 * Math.abs(Math.sin(timeTick * 1.6 + s.phase));
-                ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-                const sx = (s.x + starParallaxX + pWidth) % pWidth;
-                const sy = Math.max(0, s.y + starParallaxY);
-                ctx.fillRect(sx, sy, s.size, s.size);
-            }
-
-            // 3. Shooting Stars
-            if (Math.random() < 0.006 && shootingStars.length < 3) {
-                shootingStars.push({
-                    x: Math.random() * pWidth * 0.85 + pWidth * 0.1,
-                    y: Math.random() * pHeight * 0.32,
-                    vx: -2.2 - Math.random() * 1.2,
-                    vy: 1.0 + Math.random() * 0.6,
-                    length: 11,
-                    life: 1.0
-                });
-            }
-            for (let i = shootingStars.length - 1; i >= 0; i--) {
-                const st = shootingStars[i];
-                for (let t = 0; t < st.length; t++) {
-                    const trailAlpha = (1 - t / st.length) * st.life;
-                    ctx.fillStyle = `rgba(255, 240, 255, ${trailAlpha.toFixed(2)})`;
-                    ctx.fillRect(Math.round(st.x - st.vx * t * 0.45), Math.round(st.y - st.vy * t * 0.45), 1, 1);
-                }
-                st.x += st.vx;
-                st.y += st.vy;
-                st.life -= 0.022;
-                if (st.life <= 0 || st.x < 0 || st.y > waterLineY) {
-                    shootingStars.splice(i, 1);
-                }
-            }
-
-            // 4. Glowing Sky Moon / Sun ("Trăng trên trời")
-            const moonCenterX = Math.floor(pWidth * 0.62 + currentMouseX * 5);
-            const moonFloatOffset = Math.sin(timeTick * 1.3) * 1.5;
-            const moonCenterY = Math.floor(waterLineY - 12 + moonFloatOffset + currentMouseY * 3);
-            const moonRadius = Math.max(22, Math.min(38, Math.floor(pWidth * 0.068)));
-
-            for (let r = moonRadius + 16; r > moonRadius; r -= 3) {
-                ctx.fillStyle = 'rgba(255, 190, 140, 0.05)';
-                for (let py = -r; py <= r; py += 2) {
-                    const halfW = Math.floor(Math.sqrt(r * r - py * py));
-                    if (moonCenterY + py < waterLineY) {
-                        ctx.fillRect(moonCenterX - halfW, moonCenterY + py, halfW * 2, 2);
-                    }
-                }
-            }
-
-            for (let py = -moonRadius; py <= moonRadius; py++) {
-                const drawY = moonCenterY + py;
-                if (drawY >= waterLineY) continue;
-                const halfSpan = Math.floor(Math.sqrt(moonRadius * moonRadius - py * py));
-                const normY = (py + moonRadius) / (moonRadius * 2);
-                if (normY < 0.28) ctx.fillStyle = '#fff9db';
-                else if (normY < 0.56) ctx.fillStyle = '#fde68a';
-                else if (normY < 0.80) ctx.fillStyle = '#f9a8d4';
-                else ctx.fillStyle = '#f472b6';
-                ctx.fillRect(moonCenterX - halfSpan, drawY, halfSpan * 2, 1);
-            }
-
-            // 5. Pixel Clouds
-            for (const cl of clouds) {
-                cl.x += cl.speed;
-                if (cl.x - cl.w > pWidth) cl.x = -cl.w;
-                const cx = Math.floor(cl.x + currentMouseX * 6);
-                const cy = Math.floor(cl.y + currentMouseY * 3);
-                ctx.fillStyle = '#f472b6';
-                ctx.fillRect(cx - Math.floor(cl.w * 0.35), cy - 2, Math.floor(cl.w * 0.7), 2);
-                ctx.fillStyle = '#582a72';
-                ctx.fillRect(cx - Math.floor(cl.w * 0.5), cy, cl.w, 3);
-            }
-
-            // 6. Silhouetted Cityscape along the Waterline
-            const farParallax = Math.floor(currentMouseX * 7);
-            ctx.fillStyle = '#2d174a';
-            for (const b of farCity) {
-                ctx.fillRect(b.x + farParallax, waterLineY - b.h, b.w, b.h);
-            }
-
-            const nearParallax = Math.floor(currentMouseX * 11);
-            for (const b of nearCity) {
-                const bx = b.x + nearParallax;
-                const by = waterLineY - b.h;
-                ctx.fillStyle = '#140d2b';
-                ctx.fillRect(bx, by, b.w, b.h);
-
-                for (const win of b.windows) {
-                    if (win.lit) {
-                        ctx.fillStyle = '#fde68a';
-                        ctx.fillRect(bx + win.rx, by + win.ry, 2, 2);
-                    }
-                }
-            }
-
-            // 7. SHIMMERING WATER & MOON REFLECTION ("Trăng dưới nước là trăng trên trời")
-            const waterHeight = pHeight - waterLineY;
-            for (let wy = 0; wy < waterHeight; wy++) {
-                const y = waterLineY + wy;
-                const depthRatio = wy / Math.max(1, waterHeight);
-
-                // Deep twilight water gradient
-                const r = Math.round(28 - depthRatio * 18);
-                const g = Math.round(16 - depthRatio * 10);
-                const b = Math.round(52 - depthRatio * 24);
-                ctx.fillStyle = `rgb(${r},${g},${b})`;
-                ctx.fillRect(0, y, pWidth, 1);
-
-                // Shimmering Moon Reflection on Water ("Trăng dưới nước")
-                if (wy < moonRadius * 1.45) {
-                    const normMoonY = wy / (moonRadius * 1.45);
-                    const baseHalfSpan = Math.floor(
-                        Math.sqrt(Math.max(0, 1 - normMoonY * normMoonY)) * moonRadius * 0.95
-                    );
-                    const rippleShift = Math.round(Math.sin(timeTick * 4.2 + wy * 0.65) * (2 + depthRatio * 5));
-
-                    if (wy % 2 === 0 && baseHalfSpan > 1) {
-                        ctx.fillStyle = normMoonY < 0.45 ? 'rgba(253, 230, 138, 0.78)' : 'rgba(244, 114, 182, 0.55)';
-                        ctx.fillRect(
-                            moonCenterX + rippleShift - baseHalfSpan,
-                            y,
-                            baseHalfSpan * 2,
-                            1
-                        );
-                    }
-                }
-
-                // Subtle horizontal water sparkle ripples across lake
-                if (wy % 3 === 0) {
-                    const sparkleX = Math.floor((Math.sin(wy * 1.7 + timeTick * 1.5) * 0.5 + 0.5) * pWidth);
-                    ctx.fillStyle = 'rgba(196, 181, 253, 0.22)';
-                    ctx.fillRect(sparkleX, y, 6, 1);
-                }
-            }
-
-            // Shoreline highlight
-            ctx.fillStyle = 'rgba(244, 114, 182, 0.35)';
-            ctx.fillRect(0, waterLineY, pWidth, 1);
-
-            // 8. Floating Glowing Fireflies / Particles
-            for (const f of fireflies) {
-                f.x += f.vx;
-                f.y += f.vy;
-                if (f.x < 0) f.x = pWidth;
-                if (f.x > pWidth) f.x = 0;
-                if (f.y < 0) f.y = pHeight;
-                if (f.y > pHeight) f.y = 0;
-
-                const glowAlpha = 0.35 + 0.65 * Math.abs(Math.sin(timeTick * 2.4 + f.phase));
-                ctx.fillStyle = f.color;
-                ctx.globalAlpha = glowAlpha;
-                ctx.fillRect(Math.floor(f.x), Math.floor(f.y), 1, 1);
-            }
-            ctx.globalAlpha = 1.0;
-
-            requestAnimationFrame(renderScene);
+          }
+          if (ptr) {
+            P.forEach(function (p) {
+              const d = Math.hypot(p.x - ptr.x, p.y - ptr.y);
+              if (d > PL) return;
+              links++;
+              cx.strokeStyle = "rgba(255,224,130," + ((1 - d / PL) * 0.8).toFixed(2) + ")";
+              cx.lineWidth = 1.3;
+              cx.beginPath();
+              cx.moveTo(ptr.x, ptr.y);
+              cx.lineTo(p.x, p.y);
+              cx.stroke();
+            });
+            cx.fillStyle = "#FFE082";
+            cx.beginPath();
+            cx.arc(ptr.x, ptr.y, 3.5, 0, 6.2832);
+            cx.fill();
+          }
+          P.forEach(function (p) {
+            const age = (now - p.b) / 600;
+            const r = p.b && age < 1 ? 1.6 + (1 - age) * 2.4 : 1.6;
+            cx.fillStyle = "#E7ECFF";
+            cx.beginPath();
+            cx.arc(p.x, p.y, r, 0, 6.2832);
+            cx.fill();
+          });
+          ct.textContent = links + " links";
         }
 
-        window.onload = function () {
-            requestAnimationFrame(renderScene);
+        let vis = true;
+        let raf = 0;
+        let last = 0;
+
+        function frame(now) {
+          raf = 0;
+          if (!root.isConnected || !vis) return;
+          const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+          last = now;
+          P.forEach(function (p) {
+            if (ptr) {
+              const dx = ptr.x - p.x;
+              const dy = ptr.y - p.y;
+              const d = Math.hypot(dx, dy);
+              if (d < PL && d > 12) {
+                p.vx += (dx / d) * 28 * dt;
+                p.vy += (dy / d) * 28 * dt;
+              }
+            }
+            const sp = Math.hypot(p.vx, p.vy);
+            if (sp > 30) {
+              p.vx *= 1 - 1.5 * dt;
+              p.vy *= 1 - 1.5 * dt;
+            }
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.x < 0 || p.x > W) {
+              p.vx *= -1;
+              p.x = Math.max(0, Math.min(W, p.x));
+            }
+            if (p.y < 0 || p.y > H) {
+              p.vy *= -1;
+              p.y = Math.max(0, Math.min(H, p.y));
+            }
+          });
+          draw(now);
+          raf = requestAnimationFrame(frame);
+        }
+
+        function run() {
+          if (rm) {
+            draw(performance.now());
+            return;
+          }
+          if (!raf && vis) {
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+          }
+        }
+
+        window.addEventListener("resize", function () {
+          resizeCanvas();
+          if (rm) draw(performance.now());
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          vis = !document.hidden;
+          run();
+        });
+
+        function loc(e) {
+          return { x: e.clientX, y: e.clientY };
+        }
+
+        window.addEventListener("pointermove", function (e) {
+          ptr = loc(e);
+          if (rm) draw(performance.now());
+        });
+
+        window.addEventListener("pointerleave", function () {
+          ptr = null;
+          if (rm) draw(performance.now());
+        });
+
+        // Press any empty background area to burst 9 new nodes into the mesh
+        cv.addEventListener("pointerdown", function (e) {
+          const q = loc(e);
+          const now = performance.now();
+          for (let k = 0; k < 9; k++) {
+            const a = (k / 9) * Math.PI * 2 + Math.random() * 0.4;
+            const s = 60 + Math.random() * 70;
+            add(q.x, q.y, Math.cos(a) * s, Math.sin(a) * s, now);
+          }
+          if (rm) draw(now);
+        });
+
+        run();
+      })();
+
+      // =====================================================================
+      // Element #446: Rating Summary (Social Proof)
+      // =====================================================================
+      (function () {
+        const root = document.getElementById("ratingSummary446");
+        if (!root) return;
+        const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const T = {
+          avg: "Rated 4.8 out of 5",
+          row: function (s, n, p) { return s + " stars: " + n + " reviews, " + p + "%"; },
+          cnt: function (n) { return n.toLocaleString("en-US"); }
         };
-    </script>
+        const AVG = 4.8;
+        const DIST = [264, 34, 9, 3, 2];
+        const total = DIST.reduce(function (a, b) { return a + b; }, 0);
+        const max = Math.max.apply(null, DIST);
+        const num = root.querySelector(".u446-n");
+        const st = root.querySelector(".u446-st");
+        const ls = root.querySelector(".u446-ls");
+        const STAR = "M9 1.3l2.3 4.8 5.2.7-3.8 3.6.9 5.2L9 13.1l-4.6 2.5.9-5.2L1.5 6.8l5.2-.7z";
+        const stars = [0, 1, 2, 3, 4].map(function (k) {
+          return '<path transform="translate(' + k * 20.75 + ' 0)" d="' + STAR + '"/>';
+        }).join("");
+        st.querySelector(".bs").innerHTML = stars;
+        st.querySelector(".fl").innerHTML = stars;
+        const half = Math.round(AVG * 2) / 2;
+        const whole = Math.floor(half);
+        const w = whole * 20.75 + (half - whole) * 18;
+        st.style.setProperty("--cut", (101 - w).toFixed(2) + "px");
+        st.setAttribute("aria-label", T.avg);
+        const STAR_S = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="' + STAR + '"/></svg>';
+        ls.innerHTML = DIST.map(function (n, k) {
+          const p = Math.round((n / total) * 100);
+          return '<li class="u446-row" tabindex="0" aria-label="' + T.row(5 - k, n, p) + '">' +
+            '<span aria-hidden="true">' + (5 - k) + STAR_S + '</span>' +
+            '<span class="u446-bar" aria-hidden="true"><i style="--k:' + k + ';--p:' + (n / max).toFixed(3) + '"></i></span>' +
+            '<span class="u446-v" aria-hidden="true"><b>' + p + '%</b><em>' + T.cnt(n) + '</em></span>' +
+            '</li>';
+        }).join("");
+        const rows = Array.prototype.slice.call(ls.children);
+        function on(r) {
+          rows.forEach(function (x) { x.classList.toggle("is-on", x === r); });
+          ls.classList.toggle("is-hov", !!r);
+        }
+        rows.forEach(function (r) {
+          r.addEventListener("pointerenter", function () { on(r); });
+          r.addEventListener("focus", function () { on(r); });
+          r.addEventListener("blur", function () { on(null); });
+        });
+        ls.addEventListener("pointerleave", function () { on(null); });
+        function play() {
+          root.classList.add("is-in");
+          if (rm) {
+            num.textContent = AVG.toFixed(1);
+            return;
+          }
+          const t0 = performance.now();
+          const dur = 1000;
+          (function step(t) {
+            if (!root.isConnected) return;
+            const k = Math.min(1, (t - t0) / dur);
+            const e = 1 - Math.pow(1 - k, 3);
+            num.textContent = (AVG * e).toFixed(1);
+            if (k < 1) requestAnimationFrame(step);
+          })(t0);
+        }
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(function (es) {
+            if (es.some(function (e) { return e.isIntersecting; })) {
+              io.disconnect();
+              play();
+            }
+          }, { threshold: 0.4 });
+          io.observe(root);
+        } else {
+          play();
+        }
+      })();
+
+      // =====================================================================
+      // Element #423: Plan Switch (Monthly vs. Lifetime Rollback VBL - $5)
+      // =====================================================================
+      (function () {
+        const root = document.getElementById("planSwitch423");
+        if (!root) return;
+        const opts = Array.prototype.slice.call(root.querySelectorAll(".u423-opt"));
+        const num = root.querySelector(".u423-num");
+        const sr = root.querySelector(".u423-sr");
+        const perEl = document.getElementById("planSwitchPer");
+        const ctaBtn = document.getElementById("planSwitchCtaBtn");
+
+        const PRICE = [2, 5];
+        let yearly = false;
+        let cols = [];
+
+        function build(txt) {
+          num.innerHTML = "";
+          cols = [];
+          let k = 0;
+          txt.split("").forEach((ch) => {
+            if (!/\d/.test(ch)) {
+              const i = document.createElement("i");
+              i.textContent = ch;
+              num.appendChild(i);
+              return;
+            }
+            const c = document.createElement("span");
+            c.className = "u423-col";
+            c.innerHTML = "<span>" + "0123456789".split("").map((d) => `<b>${d}</b>`).join("") + "</span>";
+            c.firstChild.style.setProperty("--k", k++);
+            num.appendChild(c);
+            cols.push(c.firstChild);
+          });
+        }
+
+        function fmt(v) {
+          return "$" + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function show(v, isLifetime) {
+          const digits = String(v).split("");
+          cols.forEach((c, i) => {
+            c.style.setProperty("--d", digits[i]);
+          });
+          perEl.textContent = isLifetime ? "one-time" : "/mo";
+          ctaBtn.textContent = isLifetime
+            ? "Get Lifetime Rollback VBL ($5)"
+            : "Get Monthly Plan ($2)";
+          sr.textContent = isLifetime
+            ? `$${v} one-time for Lifetime Rollback VBL`
+            : `$${v} per month`;
+        }
+
+        function set(y, focus) {
+          if (y === yearly) return;
+          yearly = y;
+          root.classList.toggle("is-y", y);
+          opts.forEach((b, i) => {
+            const on = (i === 1) === y;
+            b.setAttribute("aria-checked", String(on));
+            b.tabIndex = on ? 0 : -1;
+          });
+          show(PRICE[y ? 1 : 0], y);
+          if (focus) opts[y ? 1 : 0].focus({ preventScroll: true });
+        }
+
+        opts.forEach((b, i) => {
+          b.addEventListener("click", () => set(i === 1));
+          b.addEventListener("keydown", (e) => {
+            if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].indexOf(e.key) < 0) return;
+            e.preventDefault();
+            set(!yearly, true);
+          });
+        });
+
+        ctaBtn.addEventListener("click", () => {
+          const planLabel = yearly
+            ? "Lifetime Rollback VBL ($5.00 One-Time)"
+            : "Monthly Rollback VBL ($2.00 / mo)";
+          openModal({
+            title: "Claim Access on Discord",
+            desc: `Selected plan: ${planLabel}. Join ${DISCORD_INVITE} to complete payment and get your license key.`
+          });
+        });
+
+        build(fmt(PRICE[0]));
+        cols.forEach((c) => { c.style.transition = "none"; });
+        show(PRICE[0], false);
+        void num.offsetWidth;
+        cols.forEach((c) => { c.style.transition = ""; });
+      })();
+
+      // =====================================================================
+      // Element #450: Back to top + support buttons (Gemini AI EN / VI)
+      // =====================================================================
+      (function () {
+        const root = document.getElementById("u450SupportWidget");
+        if (!root) return;
+        const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const topBtn = root.querySelector(".u450-top");
+        const ob = root.querySelector(".u450-open");
+        const p = root.querySelector(".u450-p");
+        const x = root.querySelector(".u450-x");
+        const form = root.querySelector(".u450-f");
+        const inp = root.querySelector(".u450-in");
+        const sdBtn = root.querySelector(".u450-sd");
+        const msgs = root.querySelector(".u450-msgs");
+
+
+        const uid = "u450" + Math.random().toString(36).slice(2, 7);
+        let gen = 0;
+        let flying = false;
+        const STORAGE_KEY = "ht_u450_gemini_v1";
+        const DEFAULT_GEMINI_KEY = "AQ.Ab8RN6LfnA8cQSbM2BFUKqUoitARYkQASRA1aiHjJDdiJHOQ_g";
+        const chatHistory = [];
+
+        p.id = uid;
+        ob.setAttribute("aria-controls", uid);
+        p.inert = true;
+
+        const SYSTEM_PROMPT = [
+          "You are the official bilingual AI assistant and customer support for HieuTrung Dev (hieutrung.site).",
+          "You can answer BOTH general questions across any topic AND specific questions about HieuTrung Dev products, pricing, scripts, and Discord support.",
+          "Language rule: Detect the user's language (Vietnamese or English) and reply naturally in that exact language.",
+          "HieuTrung Dev product facts:",
+          "- Brand: HieuTrung Dev (hieutrung.site).",
+          "- Main product: Lifetime Rollback VBL (Volleyball Legends Auto Roll & Rollback Hub) — $5.00 one-time for lifetime access (or $2.00/mo monthly).",
+          "- Features: 17-slot Style & Ability Auto Roll, automatic slot lock on target match, Force Rollback & Serverhop, queue_on_teleport auto-execute, per-user JSON config, and Discord @everyone webhook alerts.",
+          "- Security: Hardware-locked execution keys (HWID Lock) with self-service HWID resets.",
+          "- Official Discord server for key purchase, delivery, HWID resets & support: https://discord.gg/WMMax2C3z",
+          "- Verified buyer rating: 4.8 out of 5 (312 reviews).",
+          "Keep answers clear, helpful, accurate, and concise."
+        ].join("\n");
+
+        function loadCfg() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : {};
+            const savedKey = (parsed.apiKey || "").trim();
+            const useSaved = savedKey && savedKey !== "AQ.Ab8RN6KcA6hVF0D29_cmyZL97MEJt3X7kCFsUBulIv55u1n7rw";
+            return {
+              apiKey: useSaved ? savedKey : DEFAULT_GEMINI_KEY,
+              model: parsed.model || "gemini-3.5-flash-lite",
+              proxyUrl: parsed.proxyUrl || ""
+            };
+          } catch (_) {
+            return { apiKey: DEFAULT_GEMINI_KEY, model: "gemini-3.5-flash-lite", proxyUrl: "" };
+          }
+        }
+
+        function saveCfg(obj) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          } catch (_) {}
+        }
+
+        const cfg = loadCfg();
+
+        function setP(v, ms) {
+          topBtn.style.setProperty("--pd", (ms || 180) + "ms");
+          topBtn.style.setProperty("--p", Math.max(0, Math.min(1, v)).toFixed(3));
+        }
+
+        function getScrollRatio() {
+          const doc = document.documentElement;
+          const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+          return Math.max(0, Math.min(1, window.scrollY / max));
+        }
+
+        function syncScrollRing() {
+          if (flying) return;
+          const ratio = getScrollRatio();
+          setP(ratio, 120);
+          if (window.scrollY > 120) {
+            topBtn.classList.remove("is-hide");
+          } else {
+            topBtn.classList.add("is-hide");
+          }
+        }
+
+        window.addEventListener("scroll", syncScrollRing, { passive: true });
+        window.addEventListener("resize", syncScrollRing, { passive: true });
+        syncScrollRing();
+
+        function later(fn, ms) {
+          const g = gen;
+          setTimeout(function () {
+            if (root.isConnected && g === gen) fn();
+          }, ms);
+        }
+
+        topBtn.addEventListener("click", function () {
+          gen += 1;
+          flying = true;
+          topBtn.classList.remove("is-fly");
+          void topBtn.offsetWidth;
+          topBtn.classList.add("is-fly");
+          setP(0, rm ? 1 : 700);
+          window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" });
+          later(function () {
+            topBtn.classList.add("is-hide");
+          }, rm ? 250 : 850);
+          later(function () {
+            flying = false;
+            topBtn.classList.remove("is-fly");
+            syncScrollRing();
+          }, rm ? 1100 : 1650);
+        });
+
+        function open() {
+          root.classList.add("is-open");
+          ob.setAttribute("aria-expanded", "true");
+          p.inert = false;
+          setTimeout(function () {
+            if (root.classList.contains("is-open")) inp.focus({ preventScroll: true });
+          }, rm ? 0 : 320);
+        }
+
+        function close() {
+          root.classList.remove("is-open");
+          ob.setAttribute("aria-expanded", "false");
+          p.inert = true;
+          ob.focus({ preventScroll: true });
+        }
+
+        ob.addEventListener("click", open);
+        x.addEventListener("click", close);
+
+        p.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            close();
+          }
+        });
+
+        function isVietnamese(text) {
+          return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]|\b(giá|mua|bao nhiêu|hỗ trợ|cách|lấy|lỗi|tiếng việt|reset|key|là gì|làm sao|tại sao|như thế nào|hướng dẫn|code|viết|tính|mấy|ai|ở đâu|khi nào|có thể|giúp)\b/i.test(text);
+        }
+
+        function trainedSmartReply(userText) {
+          const vi = isVietnamese(userText);
+          const q = userText.trim().toLowerCase();
+
+          // 1. Trust / Legit / Reputation / Reviews ("có uy tín không", "legit?", "scam?")
+          if (/(uy tín|tin tưởng|lừa đảo|scam|legit|trust|safe|an toàn|review|đánh giá|feedback|chất lượng)/i.test(q)) {
+            return vi
+              ? "HieuTrung Dev (hieutrung.site) đạt điểm đánh giá trung bình 4.8 / 5 sao từ hơn 312 khách hàng đã mua thực tế (85% đánh giá 5 sao).\n• Giao key tự động, hỗ trợ tự reset HWID khi đổi máy.\n• Cập nhật script liên tục và hỗ trợ trực tiếp 24/7 qua Discord chính thức: https://discord.gg/WMMax2C3z"
+              : "HieuTrung Dev (hieutrung.site) is rated 4.8 / 5 stars across 312+ verified buyer reviews (85% 5-star ratings).\n• Instant key delivery with self-service HWID resets.\n• Active script updates and 24/7 support on our official Discord: https://discord.gg/WMMax2C3z";
+          }
+
+          // 2. Greetings
+          if (/^(hi|hello|hey|yo|xin chào|chào|alo|chào bạn|hello bot|hi bot|ê|ad|admin)[!.?\s]*$/i.test(q)) {
+            return vi
+              ? "Chào bạn! Mình là trợ lý của HieuTrung Dev (hieutrung.site). Bạn cần tư vấn gói Lifetime Rollback VBL ($5), kiểm tra độ uy tín, cách lấy key/reset HWID hay hỗ trợ kỹ thuật?"
+              : "Hello! I'm HieuTrung Dev's assistant (hieutrung.site). How can I help you with Lifetime Rollback VBL ($5), key activation, HWID resets, or scripting?";
+          }
+
+          // 3. Pricing / Plans / $5 / Monthly / Payment methods
+          if (/(price|pricing|cost|how much|dollar|\$5|\$2|giá|bao nhiêu|tiền|gói|lifetime|vĩnh viễn|tháng|monthly|thanh toán|chuyển khoản|bank|momo|card)/i.test(q)) {
+            return vi
+              ? "Bảng giá & Thanh toán Lifetime Rollback VBL:\n• Gói Vĩnh Viễn (Lifetime): $5.00 (thanh toán 1 lần dùng trọn đời, kèm tự reset HWID).\n• Gói Tháng (Monthly): $2.00 / tháng.\n• Hỗ trợ thanh toán qua Banking / Momo / Crypto / Card. Bạn vào Discord https://discord.gg/WMMax2C3z mở ticket để mua và nhận key ngay nhé!"
+              : "Lifetime Rollback VBL Pricing & Payment:\n• Lifetime Plan: $5.00 one-time payment (lifetime access + self-service HWID resets).\n• Monthly Plan: $2.00 / month.\nJoin https://discord.gg/WMMax2C3z and open a ticket to pay and receive your key instantly!";
+          }
+
+          // 4. Features / Volleyball Legends / Rollback / Auto Roll / Slot / Webhook
+          if (/(feature|what does|function|volleyball|vbl|rollback|serverhop|hop|auto roll|spin|lucky|slot|webhook|tính năng|chức năng|làm được gì|quay|khóa slot)/i.test(q)) {
+            return vi
+              ? "Tính năng nổi bật của x2HieuTrung — Volleyball Legends Hub:\n1. Auto Roll 17 Slot: Tự động quay Style hoặc Ability theo danh sách bạn chọn (hỗ trợ Lucky & Normal Spin).\n2. Auto Lock Slot: Tự động khóa ngay slot khi trúng Style/Ability mục tiêu để tránh mất.\n3. Force Rollback & Serverhop: Tự động rollback và đổi server khi hết lượt quay.\n4. Auto Execute & JSON Config: Tự lưu cài đặt theo UserId và tự chạy lại khi dịch chuyển (queue_on_teleport).\n5. Discord Webhook: Gửi thông báo @everyone về Discord ngay khi quay trúng."
+              : "Key features of x2HieuTrung — Volleyball Legends Hub:\n1. 17-Slot Auto Roll: Automatically rolls target Styles or Abilities using Lucky or Normal spins.\n2. Auto Lock Slot: Instantly locks the slot once your target is rolled.\n3. Force Rollback & Serverhop: Safely rolls back and hops servers when out of spins.\n4. Auto Execute & JSON Config: Saves per-user settings and re-executes across teleports.\n5. Discord Webhook: Sends instant @everyone embed alerts on target hits.";
+          }
+
+          // 5. How to buy / Get Key / Executor / Loadstring / Setup
+          if (/(how to|buy|get key|key|executor|loadstring|script|run|use|cách|mua|lấy key|nhận key|chạy|dùng|cài|hướng dẫn)/i.test(q)) {
+            return vi
+              ? "Hướng dẫn mua & sử dụng script:\n1. Vào server Discord chính thức: https://discord.gg/WMMax2C3z\n2. Mở ticket chọn gói Lifetime Rollback VBL ($5) hoặc Monthly ($2) để nhận Key.\n3. Dán key và chạy loadstring trong executor (tương thích Wave, Synapse, Fluxus, Solara, Arceus X, Delta...).\n4. Mọi thiết lập sẽ tự lưu trong thư mục x2HieuTrung-Volleyball."
+              : "How to get started:\n1. Join our official Discord: https://discord.gg/WMMax2C3z\n2. Open a ticket for Lifetime Rollback VBL ($5) or Monthly ($2) to get your key.\n3. Paste your key and execute the loadstring in your Roblox executor (Wave, Fluxus, Solara, Delta, etc.).\n4. Your settings auto-save per UserId in x2HieuTrung-Volleyball.";
+          }
+
+          // 6. HWID / Reset / Error / Not working
+          if (/(hwid|reset|error|bug|fix|not working|banned|lock|khóa|lỗi|không chạy|đổi máy|ban|anti)/i.test(q)) {
+            return vi
+              ? "Về bảo mật, HWID & Khắc phục lỗi:\n• Script sử dụng cơ chế gọi Remote an toàn, hạn chế tối đa rủi ro phát hiện.\n• Key được khóa theo HWID; nếu đổi máy hoặc cài lại Win, bạn có thể tự reset HWID hoặc nhờ hỗ trợ tại Discord: https://discord.gg/WMMax2C3z.\n• Nếu gặp lỗi, hãy mở F9 chụp màn hình console gửi vào kênh support để được fix ngay."
+              : "Security, HWID & Troubleshooting:\n• Built with safe remote invocation and slot lock protection.\n• Keys are HWID-locked with self-service resets when switching PCs via https://discord.gg/WMMax2C3z.\n• If you hit any issue, share an F9 console screenshot in Discord support.";
+          }
+
+          // 7. Who made this / Developer / About HieuTrung
+          if (/(who|author|dev|creator|hieutrung|contact|discord|link|server|ai tạo|tác giả|liên hệ|kênh)/i.test(q)) {
+            return vi
+              ? "HieuTrung Dev (hieutrung.site) chuyên phát triển Roblox Luau automation, hệ thống Key/HWID và Discord Bot (Node.js/Python).\nTham gia cộng đồng & nhận hỗ trợ trực tiếp tại: https://discord.gg/WMMax2C3z"
+              : "HieuTrung Dev (hieutrung.site) builds Roblox Luau automation, HWID key systems, and Discord bots (Node.js/Python).\nJoin our community & support server: https://discord.gg/WMMax2C3z";
+          }
+
+          // 8. Basic Math / Calculation helper
+          const mathMatch = q.match(/^([0-9+\-*/().\s]+)=?$/);
+          if (mathMatch && /[+\-*/]/.test(mathMatch[1])) {
+            try {
+              const val = Function('"use strict";return (' + mathMatch[1] + ')')();
+              if (typeof val === "number" && isFinite(val)) {
+                return vi ? `Kết quả: ${mathMatch[1].trim()} = ${val}` : `Result: ${mathMatch[1].trim()} = ${val}`;
+              }
+            } catch (_) {}
+          }
+
+          // 9. General fallback (natural, helpful, no ugly token error dump)
+          return vi
+            ? `Cảm ơn bạn đã nhắn! Về câu hỏi "${userText.trim()}", bạn có thể hỏi chi tiết hơn hoặc tham gia Discord chính thức https://discord.gg/WMMax2C3z để đội ngũ HieuTrung Dev hỗ trợ trực tiếp 24/7 nhé!`
+            : `Thanks for reaching out! Regarding "${userText.trim()}", feel free to ask for more details or join our official Discord https://discord.gg/WMMax2C3z for 24/7 direct support!`;
+        }
+
+        async function callGeminiEndpoint(url, headers, bodyObj) {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(bodyObj)
+          });
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => "");
+            throw new Error("HTTP " + res.status + " " + errTxt.slice(0, 80));
+          }
+          const data = await res.json();
+          const replyText = data.reply || data.text || data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!replyText) throw new Error("Empty reply");
+          return replyText.trim();
+        }
+
+        async function queryGemini(userText) {
+          const contents = chatHistory.slice(-10).map(function (m) {
+            return { role: m.role, parts: [{ text: m.text }] };
+          });
+          contents.push({ role: "user", parts: [{ text: userText }] });
+
+          const payload = {
+            system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents: contents,
+            generationConfig: { temperature: 0.7, maxOutputTokens: 600 }
+          };
+
+          if (cfg.proxyUrl) {
+            return await callGeminiEndpoint(
+              cfg.proxyUrl,
+              { "Content-Type": "application/json" },
+              { systemInstruction: SYSTEM_PROMPT, contents: contents, model: "gemini-3.5-flash-lite" }
+            );
+          }
+
+          const token = (cfg.apiKey || "").trim();
+          if (!token) {
+            return trainedSmartReply(userText);
+          }
+
+          const primaryModel = cfg.model || "gemini-3.5-flash-lite";
+          const models = [primaryModel, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"].filter((v, idx, arr) => arr.indexOf(v) === idx);
+          for (let i = 0; i < models.length; i++) {
+            const m = models[i];
+            // 1. Google AI Studio REST API (?key=)
+            try {
+              const urlWithKey = "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent?key=" + encodeURIComponent(token);
+              return await callGeminiEndpoint(urlWithKey, { "Content-Type": "application/json" }, payload);
+            } catch (_) {}
+
+            // 2. Vertex AI Express Mode endpoint (?key=) for AQ. Google Cloud Express API Keys
+            try {
+              const vertexExpressUrl = "https://aiplatform.googleapis.com/v1/publishers/google/models/" + m + ":generateContent?key=" + encodeURIComponent(token);
+              return await callGeminiEndpoint(vertexExpressUrl, { "Content-Type": "application/json" }, payload);
+            } catch (_) {}
+
+            // 3. X-Goog-Api-Key header
+            try {
+              const urlHeader = "https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent";
+              return await callGeminiEndpoint(
+                urlHeader,
+                { "Content-Type": "application/json", "X-Goog-Api-Key": token },
+                payload
+              );
+            } catch (_) {}
+          }
+
+          return trainedSmartReply(userText);
+        }
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const v = inp.value.trim();
+          if (!v) return;
+
+          const userBubble = document.createElement("p");
+          userBubble.className = "u450-bb is-me";
+          userBubble.textContent = v;
+          msgs.appendChild(userBubble);
+          chatHistory.push({ role: "user", text: v });
+          inp.value = "";
+          sdBtn.disabled = true;
+          msgs.scrollTop = msgs.scrollHeight;
+
+          const botBubble = document.createElement("p");
+          botBubble.className = "u450-bb";
+          botBubble.textContent = "...";
+          msgs.appendChild(botBubble);
+          msgs.scrollTop = msgs.scrollHeight;
+
+          try {
+            const reply = await queryGemini(v);
+            botBubble.textContent = reply;
+            chatHistory.push({ role: "model", text: reply });
+          } catch (err) {
+            botBubble.textContent = trainedSmartReply(v);
+          } finally {
+            sdBtn.disabled = false;
+            msgs.scrollTop = msgs.scrollHeight;
+          }
+        });
+      })();
+    })();
+  </script>
 </body>
 </html>
