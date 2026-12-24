@@ -55,11 +55,13 @@ cache.UIToggled = false
 
 local currcolor = {}
 local Library = {};
+local Environment = type(getgenv) == "function" and getgenv() or _G
 Library.Options = {}
-getgenv().Options = Library.Options
+Environment.Options = Library.Options
 local Library_Function = {}
 local TweenService = game:GetService('TweenService')
 local uis = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
 local function bindSliderDrag(frame, button, track, minValue, maxValue, precise, setValue)
 	local moved, ended, focusLost
 	local function stopDragging()
@@ -135,20 +137,14 @@ local function makeDraggable(topBarObject, object)
 	uis.InputChanged:Connect(function(input)
 		if input == dragInput and dragging then
 			local delta = input.Position - dragStart
-			if not djtmemay and cac then
-				TweenService:Create(object, TweenInfo.new(DisableAnimation and 0 or 0.35,Enum.EasingStyle.Linear,Enum.EasingDirection.Out), {
-					Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
-				}):Play()
-			elseif not djtmemay and not cac then
-				object.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
-			end
+			object.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
 		end
 	end)
 end
 
 Library_Function.Gui = Instance.new('ScreenGui')
 Library_Function.Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.Gui.Name = 'Nousigi Hub GUI'
+Library_Function.Gui.Name = 'x2hieutrung GUI'
 Library_Function.Gui.DisplayOrder = 9999
 Library_Function.Gui.ResetOnSpawn = false
 Library_Function.Gui.Enabled = false
@@ -165,14 +161,14 @@ end)
 
 Library_Function.NotiGui = Instance.new('ScreenGui')
 Library_Function.NotiGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.NotiGui.Name = 'Nousigi Hub Notification'
+Library_Function.NotiGui.Name = 'x2hieutrung Notification'
 Library_Function.NotiGui.DisplayOrder = 2147483647
 Library_Function.NotiGui.ResetOnSpawn = false
 Library_Function.NotiGui.IgnoreGuiInset = true
 
 Library_Function.HideGui = Instance.new('ScreenGui')
 Library_Function.HideGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.HideGui.Name = 'Nousigi Hub Btn'
+Library_Function.HideGui.Name = 'x2hieutrung Btn'
 Library_Function.HideGui.DisplayOrder = 99999
 Library_Function.HideGui.ResetOnSpawn = false
 
@@ -331,7 +327,7 @@ local libCreateNoti = function(Setting)
 	local colorG = tostring(Library_Function.Getcolor(cache.UIColor['Title Text Color'])[2])
 	local colorB = tostring(Library_Function.Getcolor(cache.UIColor['Title Text Color'])[3])
 	local color = colorR .. ',' .. colorG .. ',' .. colorB
-	TextLabelNoti.Text = "<font color=\"rgb(" .. color .. ")\">Teddy Hub</font> "..cache.TitleNameNoti
+	TextLabelNoti.Text = "<font color=\"rgb(" .. color .. ")\">x2hieutrung</font> "..cache.TitleNameNoti
 
 	TextLabelNoti.Name = "TextLabelNoti"
 	TextLabelNoti.Parent = Topnoti
@@ -453,8 +449,6 @@ function Library.CreateMain(Setting)
 	local TitleNameMain = "by vhai"
 	cache.MainDesc = Setting.Desc or ""
 
-	local djtmemay = false
-	cac = false
 
 	local Main = Instance.new("Frame")
 	local maingui = Instance.new("ImageLabel")
@@ -503,8 +497,8 @@ function Library.CreateMain(Setting)
 	local colorG = tostring(Library_Function.Getcolor(cache.UIColor['Title Text Color'])[2])
 	local colorB = tostring(Library_Function.Getcolor(cache.UIColor['Title Text Color'])[3])
 	local color = colorR .. ',' .. colorG .. ',' .. colorB
-	local displayTitle = tostring(Setting.Title or "Teddy Hub"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
-	local displayDesc = Setting.Desc or Setting.Subtitle or "- Blox Fruits"
+	local displayTitle = tostring(Setting.Title or "x2hieutrung"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+	local displayDesc = tostring(Setting.Desc or Setting.Subtitle or "- Blox Fruits"):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
 
 	MainContainer = Instance.new("ImageLabel")
 	MainContainer.Name = "MainContainer"
@@ -574,7 +568,7 @@ function Library.CreateMain(Setting)
 	TextLabelMain.Parent = TopMain
 	TextLabelMain.BackgroundColor3 = Color3.fromRGB(230, 230, 230)
 	TextLabelMain.BackgroundTransparency = 1.000
-	TextLabelMain.Position = UDim2.new(0, 220, 0, 0)
+	TextLabelMain.Position = UDim2.new(0, 35, 0, 0)
 	TextLabelMain.Size = UDim2.new(1, -35, 1, 0)
 	TextLabelMain.Font = Enum.Font.GothamBold
 	TextLabelMain.RichText = true
@@ -1256,7 +1250,7 @@ function Library.CreateMain(Setting)
 				local Desc = Setting.Desc
 				local Default = Setting.Default
 				if Default == nil then Default = false end
-				local Callback = Callback or function() end
+				local Callback = Callback or Setting.Callback or function() end
 
 				local ToggleFrame = Instance.new("Frame")
 				local TogFrame1 = Instance.new("Frame")
@@ -1411,8 +1405,8 @@ function Library.CreateMain(Setting)
 					FunctionCreate = toggleFunction
 				}
 				Library.Options[Title] = optData
-				if type(getgenv().Options) == "table" then
-					getgenv().Options[Title] = optData
+				if type(Environment.Options) == "table" then
+					Environment.Options[Title] = optData
 				end
 
 				ToggleButton.MouseButton1Down:Connect(function()
@@ -1427,7 +1421,7 @@ function Library.CreateMain(Setting)
 
 				local Title = Setting.Title
 				--table.insert(cache.listfunction[Section], {Type = "Button",Name = Title})
-				local Callback = Callback or function() end
+				local Callback = Callback or Setting.Callback or function() end
 
 				local noguchi_1 = Instance.new("Frame", Section)
 
@@ -1446,7 +1440,7 @@ function Library.CreateMain(Setting)
 				noguchi_1.SizeConstraint = Enum.SizeConstraint.RelativeXY
 				noguchi_1.BackgroundColor3 = Color3.new(0.6392157077789307, 0.6352941393852234, 0.6470588445663452)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG
 				local noguchi_2 = Instance.new("Frame", noguchi_1)
 
 				noguchi_2.LayoutOrder = 0
@@ -1465,12 +1459,12 @@ function Library.CreateMain(Setting)
 				noguchi_2.SelectionOrder = 0
 				noguchi_2.BackgroundColor3 = cache.UIColor["Background 1 Color"]
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.UICorner
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.UICorner
 				local noguchi_3 = Instance.new("UICorner", noguchi_2)
 
 				noguchi_3.CornerRadius = UDim.new(0, 10)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.RowHover
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.RowHover
 				local noguchi_4 = Instance.new("Frame", noguchi_2)
 
 				noguchi_4.LayoutOrder = 0
@@ -1488,12 +1482,12 @@ function Library.CreateMain(Setting)
 				noguchi_4.SizeConstraint = Enum.SizeConstraint.RelativeXY
 				noguchi_4.BackgroundColor3 = cache.UIColor["Background 2 Color"]
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.RowHover.UICorner
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.RowHover.UICorner
 				local noguchi_5 = Instance.new("UICorner", noguchi_4)
 
 				noguchi_5.CornerRadius = UDim.new(0, 10)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.TextColor
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.TextColor
 				local noguchi_6 = Instance.new("TextLabel", noguchi_2)
 
 				noguchi_6.LineHeight = 1
@@ -1526,7 +1520,7 @@ function Library.CreateMain(Setting)
 				noguchi_6.MaxVisibleGraphemes = -1
 				noguchi_6.Visible = true
 				noguchi_6.TextSize = 14
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea
 				local noguchi_7 = Instance.new("Frame", noguchi_2)
 
 				noguchi_7.LayoutOrder = 0
@@ -1545,12 +1539,12 @@ function Library.CreateMain(Setting)
 				noguchi_7.BackgroundColor3 = Color3.fromRGB(195, 195, 195)
 				noguchi_7.ClipsDescendants = true
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.UICorner
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.UICorner
 				local noguchi_8 = Instance.new("UICorner", noguchi_7)
 
 				noguchi_8.CornerRadius = UDim.new(0, 12)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.UIGradient
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.UIGradient
 				local noguchi_9 = Instance.new("UIGradient", noguchi_7)
 
 				noguchi_9.Enabled = true
@@ -1570,7 +1564,7 @@ function Library.CreateMain(Setting)
 				local scaleHover = TweenService:Create(noguchi_scale, TweenInfo.new(0.12, Enum.EasingStyle.Sine), { Scale = 1.05 })
 				local scaleNormal = TweenService:Create(noguchi_scale, TweenInfo.new(0.12, Enum.EasingStyle.Sine), { Scale = 1 })
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.Button
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.Button
 				local noguchi_10 = Instance.new("TextButton", noguchi_7)
 
 				noguchi_10.Visible = true
@@ -1612,7 +1606,7 @@ function Library.CreateMain(Setting)
 				noguchi_10.MaxVisibleGraphemes = -1
 				noguchi_10.TextColor3 = Color3.fromRGB(240, 240, 240)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.Frame (Vệt gương phản quang)
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.Frame (Vệt gương phản quang)
 				local noguchi_11 = Instance.new("Frame", noguchi_7)
 
 				noguchi_11.LayoutOrder = 0
@@ -1632,12 +1626,12 @@ function Library.CreateMain(Setting)
 				noguchi_11.SelectionOrder = 0
 				noguchi_11.BackgroundColor3 = Color3.new(1, 1, 1)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.Frame.UICorner
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.Frame.UICorner
 				local noguchi_12 = Instance.new("UICorner", noguchi_11)
 
 				noguchi_12.CornerRadius = UDim.new(0, 10)
 
-				-- CoreGui.Nousigi Hub GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.ImageLabel (Bóng mờ tím neon)
+				-- CoreGui.x2hieutrung GUI.Main.MainContainer.Concacontainer.Concacmain.MainPage.Page1.PageList.Misc Shop_Dot.Redeem Code_Row.RowBG.ClickArea.ImageLabel (Bóng mờ tím neon)
 				local noguchi_13 = Instance.new("ImageLabel", noguchi_7)
 
 				noguchi_13.LayoutOrder = 0
@@ -1720,8 +1714,8 @@ function Library.CreateMain(Setting)
 					FunctionCreate = noguchi_1
 				}
 				Library.Options[Title] = optData
-				if type(getgenv().Options) == "table" then
-					getgenv().Options[Title] = optData
+				if type(Environment.Options) == "table" then
+					Environment.Options[Title] = optData
 				end
 
 				table.insert(cache.listfunction[Section], {Name = Title, Element = noguchi_1})
@@ -1808,8 +1802,8 @@ function Library.CreateMain(Setting)
 					FunctionCreate = labelFunction
 				}
 				Library.Options[Title] = optData
-				if type(getgenv().Options) == "table" then
-					getgenv().Options[Title] = optData
+				if type(Environment.Options) == "table" then
+					Environment.Options[Title] = optData
 				end
 
 				table.insert(cache.listfunction[Section], {Name = Title, Element = LabelFrame})
@@ -1821,13 +1815,13 @@ function Library.CreateMain(Setting)
 
 				local Title = tostring(Setting.Title)
 
-				local List = Setting.List
+				local List = Setting.List or {}
 				local Search = Setting.Search or false
 				local Selected = Setting.Selected or false
 				local Slider = Setting.Slider or false
 
 				local Default = Setting.Default
-				local Callback = Callback or function() end
+				local Callback = Callback or Setting.Callback or function() end
 				local IndexTable = Setting.IndexTable
 				local pairs = Setting.SortPairs or pairs
 
@@ -2577,8 +2571,8 @@ function Library.CreateMain(Setting)
 					FunctionCreate = dropdownFunction
 				}
 				Library.Options[Title] = optData
-				if type(getgenv().Options) == "table" then
-					getgenv().Options[Title] = optData
+				if type(Environment.Options) == "table" then
+					Environment.Options[Title] = optData
 				end
 
 				table.insert(cache.listfunction[Section], {Name = Title, Element = DropdownFrame})
@@ -2715,18 +2709,18 @@ function Library.CreateMain(Setting)
 					end
 				end)
 				Library.Options[TitleText] = optData
-				if type(getgenv().Options) == "table" then getgenv().Options[TitleText] = optData end
+				if type(Environment.Options) == "table" then Environment.Options[TitleText] = optData end
 				table.insert(cache.listfunction[Section], {Name = TitleText, Element = BindFrame})
 				return binding
 			end
 
 			function sectionFunction.CreateBox(Setting, Callback)
 
-				local TitleText = tostring(Setting.Title) or ""
-				local Placeholder = tostring(Setting.Placeholder) or ""
+				local TitleText = tostring(Setting.Title or "")
+				local Placeholder = tostring(Setting.Placeholder or "")
 				local Default = Setting.Default or false
 				local Number_Only = Setting.Number or false 
-				local Callback = Callback or function() end
+				local Callback = Callback or Setting.Callback or function() end
 
 				local BoxFrame = Instance.new("Frame")
 				local BoxCorner = Instance.new("UICorner")
@@ -2857,8 +2851,8 @@ function Library.CreateMain(Setting)
 					FunctionCreate = textbox_function
 				}
 				Library.Options[TitleText] = optData
-				if type(getgenv().Options) == "table" then
-					getgenv().Options[TitleText] = optData
+				if type(Environment.Options) == "table" then
+					Environment.Options[TitleText] = optData
 				end
 
 				table.insert(cache.listfunction[Section], {Name = TitleText, Element = BoxFrame})
@@ -2869,16 +2863,13 @@ function Library.CreateMain(Setting)
 
 			local function createSlider(Setting, Callback, parent)
 
-				local TitleText = tostring(Setting.Title) or ""
+				local TitleText = tostring(Setting.Title or "")
 				local minValue = tonumber(Setting.Min) or 0
 				local maxValue = math.max(minValue, tonumber(Setting.Max) or 100)
 				local Precise = Setting.Precise or false
-				local DefaultValue = tonumber(Setting.Default) or 0
+				local DefaultValue = math.clamp(tonumber(Setting.Default) or minValue, minValue, maxValue)
 
-				local Callback = Callback or function() end
-
-
-				local Callback = Callback or function() end
+				local Callback = Callback or Setting.Callback or function() end
 
 				local SliderFrame = Instance.new("Frame")
 				local SliderCorner = Instance.new("UICorner")
@@ -3040,8 +3031,8 @@ function Library.CreateMain(Setting)
 					FunctionCreate = slider_function
 				}
 				Library.Options[TitleText] = optData
-				if type(getgenv().Options) == "table" then
-					getgenv().Options[TitleText] = optData
+				if type(Environment.Options) == "table" then
+					Environment.Options[TitleText] = optData
 				end
 
 				if parent == Section then table.insert(cache.listfunction[Section], {Name = TitleText, Element = SliderFrame}) end
